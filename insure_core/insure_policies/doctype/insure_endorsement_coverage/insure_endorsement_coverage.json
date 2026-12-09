@@ -1,0 +1,71 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-09 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "action",
+  "coverage_code",
+  "coverage_name",
+  "limit_amount",
+  "premium"
+ ],
+ "fields": [
+  {
+   "fieldname": "action",
+   "fieldtype": "Select",
+   "label": "Action",
+   "options": "Add\nRemove",
+   "reqd": 1,
+   "default": "Add",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "coverage_code",
+   "fieldtype": "Data",
+   "label": "Coverage Code",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "coverage_name",
+   "fieldtype": "Data",
+   "label": "Coverage Name",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 3
+  },
+  {
+   "fieldname": "limit_amount",
+   "fieldtype": "Currency",
+   "label": "Limit",
+   "in_list_view": 1,
+   "columns": 2,
+   "description": "Empty means the product limit."
+  },
+  {
+   "fieldname": "premium",
+   "fieldtype": "Currency",
+   "label": "Annual Premium",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 2
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-09 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Insure Policies",
+ "name": "Insure Endorsement Coverage",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

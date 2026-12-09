@@ -215,6 +215,15 @@ class TestMidTermChanges(UnitTestCase):
 		late = calc.cancellation(1000, 1000, self.START, self.END, date(2026, 12, 1), "Short Rate", table)
 		self.assertEqual(late["earned"], 1000)
 
+	def test_earned_with_mid_term_changes(self):
+		# 365 premium from 1 Jan, +365 a year from 1 July (charged 184), cancelled 1 October
+		earned = calc.earned_with_changes(
+			365, self.START, self.END, date(2026, 10, 1), [(date(2026, 7, 1), 365)]
+		)
+		self.assertEqual(earned, 273 + 92)
+		r = calc.cancellation(365, 365 + 184, self.START, self.END, date(2026, 10, 1), pro_rata_earned=earned)
+		self.assertEqual(r["adjustment"], -184)
+
 	def test_no_refund_after_a_paid_claim(self):
 		r = calc.cancellation(1000, 1000, self.START, self.END, date(2026, 3, 1), claims_paid=500)
 		self.assertEqual((r["earned"], r["adjustment"]), (1000, 0))

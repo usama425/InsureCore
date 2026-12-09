@@ -1,0 +1,319 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "naming_series:",
+ "creation": "2026-12-09 10:00:00.000000",
+ "default_print_format": "Insure Endorsement",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "policy",
+  "policyholder",
+  "holder_name",
+  "product",
+  "cb_1",
+  "endorsement_type",
+  "effective_date",
+  "posting_date",
+  "reason",
+  "changes_section",
+  "new_sum_insured",
+  "coverages",
+  "risk_items",
+  "new_holder_name",
+  "new_address",
+  "cancellation_method",
+  "waive_cancellation_fee",
+  "premium_section",
+  "old_annual_premium",
+  "new_annual_premium",
+  "days_remaining",
+  "cb_2",
+  "net_adjustment",
+  "premium_adjustment",
+  "premium_invoice",
+  "calculation_notes",
+  "snapshot",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "END-.YYYY.-.#####",
+   "reqd": 1,
+   "hidden": 1,
+   "no_copy": 1,
+   "print_hide": 1,
+   "default": "END-.YYYY.-.#####"
+  },
+  {
+   "fieldname": "policy",
+   "fieldtype": "Link",
+   "label": "Policy",
+   "options": "Insure Policy",
+   "reqd": 1,
+   "in_standard_filter": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "policyholder",
+   "fieldtype": "Link",
+   "label": "Policyholder",
+   "options": "Insure Policyholder",
+   "fetch_from": "policy.policyholder",
+   "read_only": 1
+  },
+  {
+   "fieldname": "holder_name",
+   "fieldtype": "Data",
+   "label": "Holder Name",
+   "fetch_from": "policy.holder_name",
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "product",
+   "fieldtype": "Link",
+   "label": "Product",
+   "options": "Insure Product",
+   "fetch_from": "policy.product",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "endorsement_type",
+   "fieldtype": "Select",
+   "label": "Endorsement Type",
+   "options": "Change Sum Insured\nAdd or Remove Coverage\nChange Risk Items\nChange Policyholder Details\nCancellation",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "effective_date",
+   "fieldtype": "Date",
+   "label": "Effective Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "posting_date",
+   "fieldtype": "Date",
+   "label": "Posting Date",
+   "default": "Today",
+   "reqd": 1
+  },
+  {
+   "fieldname": "reason",
+   "fieldtype": "Small Text",
+   "label": "Reason"
+  },
+  {
+   "fieldname": "changes_section",
+   "fieldtype": "Section Break",
+   "label": "Changes"
+  },
+  {
+   "fieldname": "new_sum_insured",
+   "fieldtype": "Currency",
+   "label": "New Sum Insured",
+   "depends_on": "eval:doc.endorsement_type=='Change Sum Insured'",
+   "mandatory_depends_on": "eval:doc.endorsement_type=='Change Sum Insured'"
+  },
+  {
+   "fieldname": "coverages",
+   "fieldtype": "Table",
+   "label": "Coverages",
+   "options": "Insure Endorsement Coverage",
+   "depends_on": "eval:doc.endorsement_type=='Add or Remove Coverage'"
+  },
+  {
+   "fieldname": "risk_items",
+   "fieldtype": "Table",
+   "label": "Risk Items",
+   "options": "Insure Risk Item",
+   "depends_on": "eval:doc.endorsement_type=='Change Risk Items'",
+   "description": "The new list of risk items: it replaces the one on the policy."
+  },
+  {
+   "fieldname": "new_holder_name",
+   "fieldtype": "Data",
+   "label": "New Holder Name",
+   "depends_on": "eval:doc.endorsement_type=='Change Policyholder Details'"
+  },
+  {
+   "fieldname": "new_address",
+   "fieldtype": "Small Text",
+   "label": "New Address",
+   "depends_on": "eval:doc.endorsement_type=='Change Policyholder Details'"
+  },
+  {
+   "fieldname": "cancellation_method",
+   "fieldtype": "Select",
+   "label": "Cancellation Method",
+   "options": "Pro Rata\nShort Rate",
+   "depends_on": "eval:doc.endorsement_type=='Cancellation'"
+  },
+  {
+   "fieldname": "waive_cancellation_fee",
+   "fieldtype": "Check",
+   "label": "Waive Cancellation Fee",
+   "depends_on": "eval:doc.endorsement_type=='Cancellation'"
+  },
+  {
+   "fieldname": "premium_section",
+   "fieldtype": "Section Break",
+   "label": "Premium"
+  },
+  {
+   "fieldname": "old_annual_premium",
+   "fieldtype": "Currency",
+   "label": "Annual Premium Before",
+   "read_only": 1
+  },
+  {
+   "fieldname": "new_annual_premium",
+   "fieldtype": "Currency",
+   "label": "Annual Premium After",
+   "read_only": 1
+  },
+  {
+   "fieldname": "days_remaining",
+   "fieldtype": "Int",
+   "label": "Days Left on the Policy",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "net_adjustment",
+   "fieldtype": "Currency",
+   "label": "Net Premium Adjustment",
+   "read_only": 1
+  },
+  {
+   "fieldname": "premium_adjustment",
+   "fieldtype": "Currency",
+   "label": "Premium Adjustment",
+   "read_only": 1,
+   "bold": 1,
+   "description": "Charged (+) or refunded (−) with the premium tax."
+  },
+  {
+   "fieldname": "premium_invoice",
+   "fieldtype": "Link",
+   "label": "Premium Invoice",
+   "options": "Insure Premium Invoice",
+   "read_only": 1,
+   "no_copy": 1,
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "calculation_notes",
+   "fieldtype": "Small Text",
+   "label": "Calculation Notes",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "snapshot",
+   "fieldtype": "Long Text",
+   "label": "Snapshot",
+   "hidden": 1,
+   "no_copy": 1,
+   "print_hide": 1,
+   "description": "The policy before this endorsement, to put it back if the endorsement is cancelled."
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "Insure Endorsement",
+   "read_only": 1,
+   "no_copy": 1,
+   "print_hide": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-12-09 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Insure Policies",
+ "name": "Insure Endorsement",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Insure Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Insure Underwriter",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Insure Billing Officer",
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Insure Agent",
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "holder_name",
+ "track_changes": 1
+}
