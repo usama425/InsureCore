@@ -172,6 +172,12 @@ class TestInstalments(UnitTestCase):
 		)
 		self.assertEqual(calc.policy_state(date(2027, 1, 1), start, end, self.ROWS, 30)[0], "Expired")
 
+	def test_instalment_due_today_is_not_overdue(self):
+		start, end = date(2026, 7, 1), date(2027, 6, 30)
+		rows = [{"due_date": start, "amount": 100, "paid_amount": 0}]
+		self.assertEqual(calc.policy_state(start, start, end, rows, 30), ("Active", None))
+		self.assertEqual(calc.policy_state(date(2026, 7, 2), start, end, rows, 30), ("In Grace", start))
+
 
 class TestMidTermChanges(UnitTestCase):
 	START, END = date(2026, 1, 1), date(2026, 12, 31)
