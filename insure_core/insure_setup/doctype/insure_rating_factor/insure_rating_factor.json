@@ -1,0 +1,77 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-09 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "variable",
+  "from_value",
+  "to_value",
+  "zone",
+  "loading_percent",
+  "refer"
+ ],
+ "fields": [
+  {
+   "fieldname": "variable",
+   "fieldtype": "Select",
+   "label": "Variable",
+   "options": "Insured Age\nRisk Age\nSum Insured\nPrior Claims\nZone",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "from_value",
+   "fieldtype": "Float",
+   "label": "From Value",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "to_value",
+   "fieldtype": "Float",
+   "label": "To Value",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "zone",
+   "fieldtype": "Data",
+   "label": "Zone",
+   "in_list_view": 1,
+   "columns": 2,
+   "depends_on": "eval:doc.variable=='Zone'"
+  },
+  {
+   "fieldname": "loading_percent",
+   "fieldtype": "Percent",
+   "label": "Loading %",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 2,
+   "description": "Negative for a discount."
+  },
+  {
+   "fieldname": "refer",
+   "fieldtype": "Check",
+   "label": "Refer to Underwriter",
+   "in_list_view": 1,
+   "columns": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-09 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Insure Setup",
+ "name": "Insure Rating Factor",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

@@ -1,0 +1,309 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-09 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "insurer_tab",
+  "insurer_name",
+  "license_no",
+  "currency",
+  "logo",
+  "cb_1",
+  "claims_email",
+  "support_phone",
+  "address",
+  "policy_tab",
+  "grace_days",
+  "reinstatement_days",
+  "invoice_days_before",
+  "cb_2",
+  "policy_fee",
+  "premium_tax_percent",
+  "quote_validity_days",
+  "renewal_section",
+  "auto_renewal_quotes",
+  "renewal_notice_days",
+  "cb_3",
+  "auto_approve_clean_renewals",
+  "claims_tab",
+  "adjuster_approval_limit",
+  "fraud_review_score",
+  "cb_4",
+  "claim_sla_days",
+  "late_reporting_days",
+  "default_adjuster",
+  "notify_tab",
+  "send_policy_emails",
+  "send_premium_reminders",
+  "reminder_days_before",
+  "cb_5",
+  "send_claim_emails",
+  "send_daily_digest"
+ ],
+ "fields": [
+  {
+   "fieldname": "insurer_tab",
+   "fieldtype": "Tab Break",
+   "label": "Insurer"
+  },
+  {
+   "fieldname": "insurer_name",
+   "fieldtype": "Data",
+   "label": "Insurer Name",
+   "reqd": 1,
+   "default": "InsureCore Assurance"
+  },
+  {
+   "fieldname": "license_no",
+   "fieldtype": "Data",
+   "label": "Insurer Licence No."
+  },
+  {
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "Currency",
+   "options": "Currency",
+   "reqd": 1
+  },
+  {
+   "fieldname": "logo",
+   "fieldtype": "Attach",
+   "label": "Logo"
+  },
+  {
+   "fieldname": "cb_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "claims_email",
+   "fieldtype": "Data",
+   "label": "Claims Email",
+   "options": "Email",
+   "description": "Shown to policyholders on claim letters and the portal."
+  },
+  {
+   "fieldname": "support_phone",
+   "fieldtype": "Data",
+   "label": "Support Phone",
+   "options": "Phone"
+  },
+  {
+   "fieldname": "address",
+   "fieldtype": "Small Text",
+   "label": "Registered Address"
+  },
+  {
+   "fieldname": "policy_tab",
+   "fieldtype": "Tab Break",
+   "label": "Policies"
+  },
+  {
+   "fieldname": "grace_days",
+   "fieldtype": "Int",
+   "label": "Grace Period (days)",
+   "default": "30",
+   "description": "An unpaid instalment keeps the policy in force for this many days after its due date; then the policy lapses."
+  },
+  {
+   "fieldname": "reinstatement_days",
+   "fieldtype": "Int",
+   "label": "Reinstatement Window (days)",
+   "default": "90",
+   "description": "A lapsed policy can be reinstated within this many days by paying what is overdue."
+  },
+  {
+   "fieldname": "invoice_days_before",
+   "fieldtype": "Int",
+   "label": "Invoice Instalments (days before due)",
+   "default": "15"
+  },
+  {
+   "fieldname": "cb_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "policy_fee",
+   "fieldtype": "Currency",
+   "label": "Policy Fee",
+   "default": "0",
+   "description": "Added once to each new and renewed policy."
+  },
+  {
+   "fieldname": "premium_tax_percent",
+   "fieldtype": "Percent",
+   "label": "Premium Tax %",
+   "default": "0",
+   "description": "Insurance premium tax on the net premium and fee."
+  },
+  {
+   "fieldname": "quote_validity_days",
+   "fieldtype": "Int",
+   "label": "Quotes Valid for (days)",
+   "default": "30"
+  },
+  {
+   "fieldname": "renewal_section",
+   "fieldtype": "Section Break",
+   "label": "Renewals"
+  },
+  {
+   "fieldname": "auto_renewal_quotes",
+   "fieldtype": "Check",
+   "label": "Create Renewal Quotes Automatically",
+   "default": "1"
+  },
+  {
+   "fieldname": "renewal_notice_days",
+   "fieldtype": "Int",
+   "label": "Renewal Quotes (days before expiry)",
+   "default": "30"
+  },
+  {
+   "fieldname": "cb_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "auto_approve_clean_renewals",
+   "fieldtype": "Check",
+   "label": "Quote Claim-Free Renewals without Referral",
+   "default": "0"
+  },
+  {
+   "fieldname": "claims_tab",
+   "fieldtype": "Tab Break",
+   "label": "Claims"
+  },
+  {
+   "fieldname": "adjuster_approval_limit",
+   "fieldtype": "Currency",
+   "label": "Adjuster Approval Limit",
+   "description": "A claim settled above this amount needs an Insure Manager to approve it. Empty means no limit."
+  },
+  {
+   "fieldname": "fraud_review_score",
+   "fieldtype": "Int",
+   "label": "Fraud Review Score",
+   "default": "50",
+   "description": "Claims scoring at least this much are flagged for review before payment."
+  },
+  {
+   "fieldname": "cb_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "claim_sla_days",
+   "fieldtype": "Int",
+   "label": "Decision Target (days)",
+   "default": "15"
+  },
+  {
+   "fieldname": "late_reporting_days",
+   "fieldtype": "Int",
+   "label": "Late Reporting after (days)",
+   "default": "30"
+  },
+  {
+   "fieldname": "default_adjuster",
+   "fieldtype": "Link",
+   "label": "Default Adjuster",
+   "options": "User",
+   "description": "New claims are assigned round-robin among active claims adjusters, or to this user."
+  },
+  {
+   "fieldname": "notify_tab",
+   "fieldtype": "Tab Break",
+   "label": "Notifications"
+  },
+  {
+   "fieldname": "send_policy_emails",
+   "fieldtype": "Check",
+   "label": "Email Quotes, Policies and Endorsements",
+   "default": "1"
+  },
+  {
+   "fieldname": "send_premium_reminders",
+   "fieldtype": "Check",
+   "label": "Send Premium Reminders",
+   "default": "1"
+  },
+  {
+   "fieldname": "reminder_days_before",
+   "fieldtype": "Int",
+   "label": "Remind (days before due)",
+   "default": "7",
+   "depends_on": "eval:doc.send_premium_reminders"
+  },
+  {
+   "fieldname": "cb_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "send_claim_emails",
+   "fieldtype": "Check",
+   "label": "Email Claim Updates",
+   "default": "1"
+  },
+  {
+   "fieldname": "send_daily_digest",
+   "fieldtype": "Check",
+   "label": "Email a Daily Digest to Managers",
+   "default": "0"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-12-09 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Insure Setup",
+ "name": "InsureCore Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1
+  },
+  {
+   "role": "Insure Manager",
+   "read": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1
+  },
+  {
+   "role": "Insure Underwriter",
+   "read": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Insure Claims Adjuster",
+   "read": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Insure Billing Officer",
+   "read": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Insure Agent",
+   "read": 1,
+   "print": 1,
+   "email": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
