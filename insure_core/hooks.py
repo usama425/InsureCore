@@ -89,3 +89,15 @@ jinja = {
 		"insure_core.utils.jinja.insure_policy_claims",
 	],
 }
+
+# The policyholder portal
+portal_menu_items = [
+	{"title": "My Policies", "route": "/my-policies", "role": "Insure Policyholder"},
+	{"title": "My Claims", "route": "/my-claims", "role": "Insure Policyholder"},
+	{"title": "Report a Claim", "route": "/file-claim", "role": "Insure Policyholder"},
+	{"title": "Get a Quote", "route": "/get-quote"},
+]
+
+website_route_rules = [
+	{"from_route": "/my-policies/<name>", "to_route": "my-policy"},
+]
