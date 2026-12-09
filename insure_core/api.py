@@ -3,7 +3,7 @@
 import frappe
 from frappe import _
 
-from insure_core.utils import billing, parties, policies, underwriting
+from insure_core.utils import billing, claims, parties, policies, underwriting
 
 
 def _doc(doctype: str, name: str, ptype: str = "write"):
@@ -73,3 +73,11 @@ def mark_refunded(invoice: str, refunded_on: str | None = None, reference: str |
 @frappe.whitelist()
 def mark_statement_paid(statement: str, paid_on: str | None = None, reference: str | None = None) -> None:
 	billing.mark_statement_paid(_doc("Insure Commission Statement", statement, "submit"), paid_on, reference)
+
+
+# ---------------------------------------------------------------- claims
+@frappe.whitelist()
+def claim_action(
+	claim: str, action: str, reason: str | None = None, amount: float | None = None, notes: str | None = None
+) -> str:
+	return claims.act(_doc("Insure Claim", claim), action, reason, amount, notes)
