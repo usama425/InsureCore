@@ -11,3 +11,7 @@ def claim_status_changed(claim, before: str) -> None:
 		doctype="Insure Claim",
 		after_commit=True,
 	)
+
+
+def renewal_quoted(quote) -> None:
+	"""Hook for the renewal notice; emails.py sends it when policy emails are on."""
