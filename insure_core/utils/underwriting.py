@@ -11,6 +11,7 @@ from frappe import _
 from frappe.utils import add_days, cint, flt, getdate, now_datetime, nowdate
 
 from insure_core.utils import calculations as calc
+from insure_core.utils import notify
 from insure_core.utils.parties import check_agent, check_insurable
 from insure_core.utils.roles import MANAGER, UNDERWRITER, has_any, require
 from insure_core.utils.settings import setting_float, setting_int
@@ -221,10 +222,12 @@ def issue(doc) -> str:
 			frappe.get_doc(
 				{"doctype": "Insure Referral", "quote": doc.name, "reasons": doc.referral_reasons}
 			).insert(ignore_permissions=True)
+		notify.quote_issued(doc)
 		return doc.status
 	doc.status = "Quoted"
 	doc.valid_till = add_days(doc.quote_date, setting_int("quote_validity_days", 30))
 	doc.save()
+	notify.quote_issued(doc)
 	return doc.status
 
 
