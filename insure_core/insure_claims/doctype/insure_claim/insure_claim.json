@@ -1,0 +1,514 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "naming_series:",
+ "creation": "2026-12-09 10:00:00.000000",
+ "default_print_format": "Insure Claim Letter",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "claim_tab",
+  "naming_series",
+  "policy",
+  "policyholder",
+  "holder_name",
+  "product",
+  "agent",
+  "coverage_code",
+  "coverage_name",
+  "cb_1",
+  "status",
+  "loss_date",
+  "reported_on",
+  "channel",
+  "adjuster",
+  "decision_due",
+  "loss_section",
+  "cause",
+  "loss_location",
+  "risk_item",
+  "cb_2",
+  "police_report_no",
+  "third_party_involved",
+  "third_party_details",
+  "description_section",
+  "description",
+  "documents_section",
+  "documents",
+  "assessment_tab",
+  "claimed_amount",
+  "items",
+  "settlement_section",
+  "assessed_amount",
+  "deductible_amount",
+  "co_insurance_amount",
+  "cb_3",
+  "limit_available",
+  "approved_amount",
+  "settlement_notes",
+  "decision_section",
+  "rejection_reason",
+  "decision_notes",
+  "cb_4",
+  "approved_by",
+  "approved_on",
+  "money_tab",
+  "reserve_amount",
+  "paid_amount",
+  "cb_5",
+  "recovered_amount",
+  "incurred_amount",
+  "checks_tab",
+  "fraud_score",
+  "needs_review",
+  "reviewed",
+  "cb_6",
+  "check_notes",
+  "fraud_flags"
+ ],
+ "fields": [
+  {
+   "fieldname": "claim_tab",
+   "fieldtype": "Tab Break",
+   "label": "Claim"
+  },
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "CLM-.YYYY.-.#####",
+   "reqd": 1,
+   "hidden": 1,
+   "no_copy": 1,
+   "print_hide": 1,
+   "default": "CLM-.YYYY.-.#####"
+  },
+  {
+   "fieldname": "policy",
+   "fieldtype": "Link",
+   "label": "Policy",
+   "options": "Insure Policy",
+   "reqd": 1,
+   "in_standard_filter": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "policyholder",
+   "fieldtype": "Link",
+   "label": "Policyholder",
+   "options": "Insure Policyholder",
+   "fetch_from": "policy.policyholder",
+   "in_standard_filter": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "holder_name",
+   "fieldtype": "Data",
+   "label": "Holder Name",
+   "fetch_from": "policy.holder_name",
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "product",
+   "fieldtype": "Link",
+   "label": "Product",
+   "options": "Insure Product",
+   "fetch_from": "policy.product",
+   "in_standard_filter": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "agent",
+   "fieldtype": "Link",
+   "label": "Agent",
+   "options": "Insure Agent",
+   "fetch_from": "policy.agent",
+   "read_only": 1
+  },
+  {
+   "fieldname": "coverage_code",
+   "fieldtype": "Autocomplete",
+   "label": "Coverage",
+   "reqd": 1,
+   "description": "The coverage of the policy the loss falls under."
+  },
+  {
+   "fieldname": "coverage_name",
+   "fieldtype": "Data",
+   "label": "Coverage Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Reported\nUnder Assessment\nPending Approval\nApproved\nPartly Paid\nSettled\nRejected\nWithdrawn\nClosed",
+   "default": "Reported",
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "bold": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "loss_date",
+   "fieldtype": "Date",
+   "label": "Loss Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "reported_on",
+   "fieldtype": "Date",
+   "label": "Reported On",
+   "default": "Today",
+   "reqd": 1
+  },
+  {
+   "fieldname": "channel",
+   "fieldtype": "Select",
+   "label": "Channel",
+   "options": "Desk\nPortal\nAgent\nPhone",
+   "default": "Desk"
+  },
+  {
+   "fieldname": "adjuster",
+   "fieldtype": "Link",
+   "label": "Adjuster",
+   "options": "User",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "decision_due",
+   "fieldtype": "Date",
+   "label": "Decision Due",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "loss_section",
+   "fieldtype": "Section Break",
+   "label": "Loss"
+  },
+  {
+   "fieldname": "cause",
+   "fieldtype": "Data",
+   "label": "Cause of Loss",
+   "reqd": 1
+  },
+  {
+   "fieldname": "loss_location",
+   "fieldtype": "Data",
+   "label": "Loss Location"
+  },
+  {
+   "fieldname": "risk_item",
+   "fieldtype": "Data",
+   "label": "Insured Item"
+  },
+  {
+   "fieldname": "cb_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "police_report_no",
+   "fieldtype": "Data",
+   "label": "Police Report No."
+  },
+  {
+   "fieldname": "third_party_involved",
+   "fieldtype": "Check",
+   "label": "Third Party Involved"
+  },
+  {
+   "fieldname": "third_party_details",
+   "fieldtype": "Small Text",
+   "label": "Third Party Details",
+   "depends_on": "eval:doc.third_party_involved"
+  },
+  {
+   "fieldname": "description_section",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Text",
+   "label": "What Happened",
+   "reqd": 1
+  },
+  {
+   "fieldname": "documents_section",
+   "fieldtype": "Section Break",
+   "label": "Documents"
+  },
+  {
+   "fieldname": "documents",
+   "fieldtype": "Table",
+   "label": "Documents",
+   "options": "Insure Claim Document"
+  },
+  {
+   "fieldname": "assessment_tab",
+   "fieldtype": "Tab Break",
+   "label": "Assessment"
+  },
+  {
+   "fieldname": "claimed_amount",
+   "fieldtype": "Currency",
+   "label": "Claimed Amount",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "items",
+   "fieldtype": "Table",
+   "label": "Assessment Lines",
+   "options": "Insure Claim Item"
+  },
+  {
+   "fieldname": "settlement_section",
+   "fieldtype": "Section Break",
+   "label": "Settlement"
+  },
+  {
+   "fieldname": "assessed_amount",
+   "fieldtype": "Currency",
+   "label": "Assessed Amount",
+   "read_only": 1
+  },
+  {
+   "fieldname": "deductible_amount",
+   "fieldtype": "Currency",
+   "label": "Deductible Amount",
+   "read_only": 1
+  },
+  {
+   "fieldname": "co_insurance_amount",
+   "fieldtype": "Currency",
+   "label": "Co Insurance Amount",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "limit_available",
+   "fieldtype": "Currency",
+   "label": "Coverage Limit Left",
+   "read_only": 1
+  },
+  {
+   "fieldname": "approved_amount",
+   "fieldtype": "Currency",
+   "label": "Settlement Amount",
+   "read_only": 1,
+   "bold": 1
+  },
+  {
+   "fieldname": "settlement_notes",
+   "fieldtype": "Small Text",
+   "label": "Settlement Notes",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "decision_section",
+   "fieldtype": "Section Break",
+   "label": "Decision"
+  },
+  {
+   "fieldname": "rejection_reason",
+   "fieldtype": "Small Text",
+   "label": "Rejection Reason"
+  },
+  {
+   "fieldname": "decision_notes",
+   "fieldtype": "Small Text",
+   "label": "Decision Notes"
+  },
+  {
+   "fieldname": "cb_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "approved_by",
+   "fieldtype": "Link",
+   "label": "Approved By",
+   "options": "User",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "approved_on",
+   "fieldtype": "Datetime",
+   "label": "Approved On",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "money_tab",
+   "fieldtype": "Tab Break",
+   "label": "Reserve and Payments"
+  },
+  {
+   "fieldname": "reserve_amount",
+   "fieldtype": "Currency",
+   "label": "Outstanding Reserve",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "paid_amount",
+   "fieldtype": "Currency",
+   "label": "Paid Amount",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "cb_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "recovered_amount",
+   "fieldtype": "Currency",
+   "label": "Recovered Amount",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "incurred_amount",
+   "fieldtype": "Currency",
+   "label": "Incurred Amount",
+   "read_only": 1,
+   "no_copy": 1,
+   "bold": 1,
+   "description": "Paid plus outstanding reserve, less recoveries."
+  },
+  {
+   "fieldname": "checks_tab",
+   "fieldtype": "Tab Break",
+   "label": "Checks"
+  },
+  {
+   "fieldname": "fraud_score",
+   "fieldtype": "Int",
+   "label": "Fraud Score",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "needs_review",
+   "fieldtype": "Check",
+   "label": "Flagged for Review",
+   "read_only": 1,
+   "no_copy": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "reviewed",
+   "fieldtype": "Check",
+   "label": "Review Done",
+   "no_copy": 1,
+   "depends_on": "eval:doc.needs_review"
+  },
+  {
+   "fieldname": "cb_6",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "check_notes",
+   "fieldtype": "Small Text",
+   "label": "Cover Checks",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "fraud_flags",
+   "fieldtype": "Small Text",
+   "label": "Fraud Flags",
+   "read_only": 1,
+   "no_copy": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-12-09 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Insure Claims",
+ "name": "Insure Claim",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "Insure Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "Insure Claims Adjuster",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1
+  },
+  {
+   "role": "Insure Agent",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "create": 1
+  },
+  {
+   "role": "Insure Underwriter",
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Insure Policyholder",
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1
+  }
+ ],
+ "search_fields": "policy,holder_name,status",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "holder_name",
+ "track_changes": 1
+}
