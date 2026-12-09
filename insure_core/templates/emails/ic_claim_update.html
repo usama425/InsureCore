@@ -1,0 +1,14 @@
+<div style="font-family: -apple-system, 'Segoe UI', Arial, sans-serif; color: #1f2937; font-size: 14px; line-height: 1.55;">
+	<p>{{ _("Hello {0},").format(claim.holder_name|e) }}</p>
+	{% if claim.status == "Approved" %}
+	<p>{{ _("Good news: claim {0} is approved for {1}.").format("<b>" ~ claim.name ~ "</b>", frappe.utils.fmt_money(claim.approved_amount, currency=settings.currency)) }}</p>
+	<p>{{ _("The settlement letter is attached. We will pay shortly.") }}</p>
+	{% elif claim.status == "Settled" %}
+	<p>{{ _("Claim {0} is settled: we paid {1}.").format("<b>" ~ claim.name ~ "</b>", frappe.utils.fmt_money(claim.paid_amount, currency=settings.currency)) }}</p>
+	{% else %}
+	<p>{{ _("We are sorry: claim {0} could not be accepted.").format("<b>" ~ claim.name ~ "</b>") }}</p>
+	<p style="padding: 10px 12px; background: #f8f9fa; border-radius: 6px;">{{ claim.rejection_reason|e }}</p>
+	<p>{{ _("If you disagree, reply to this email within 30 days and a manager will review the decision.") }}</p>
+	{% endif %}
+	<p style="margin: 18px 0;"><a href="{{ link }}" style="background: #1c3d7a; color: #fff; padding: 9px 18px; border-radius: 6px; text-decoration: none; font-weight: 600;">{{ _("View your claims") }}</a></p>
+</div>

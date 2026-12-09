@@ -76,5 +76,6 @@ scheduler_events = {
 	"cron": {
 		# quotes, instalment invoices, policy status and renewal quotes, early in the morning
 		"30 1 * * *": ["insure_core.tasks.daily"],
+		"0 8 * * *": ["insure_core.tasks.reminders", "insure_core.tasks.send_daily_digest"],
 	},
 }
