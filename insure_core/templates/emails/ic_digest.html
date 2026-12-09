@@ -1,0 +1,9 @@
+<div style="font-family: -apple-system, 'Segoe UI', Arial, sans-serif; color: #1f2937; font-size: 14px; line-height: 1.55;">
+	<p style="font-size: 16px; font-weight: 700; color: #1c3d7a;">{{ _("InsureCore today") }}</p>
+	<table style="border-collapse: collapse;">
+		{% for label, value in f.items() %}
+		<tr><td style="padding: 5px 24px 5px 0; color: #6b7280;">{{ _(label) }}</td><td style="font-weight: 600; text-align: right;">{{ value }}</td></tr>
+		{% endfor %}
+	</table>
+	<p style="margin: 18px 0;"><a href="{{ link }}" style="background: #1c3d7a; color: #fff; padding: 9px 18px; border-radius: 6px; text-decoration: none; font-weight: 600;">{{ _("Open InsureCore") }}</a></p>
+</div>

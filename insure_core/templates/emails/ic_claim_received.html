@@ -1,0 +1,7 @@
+<div style="font-family: -apple-system, 'Segoe UI', Arial, sans-serif; color: #1f2937; font-size: 14px; line-height: 1.55;">
+	<p>{{ _("Hello {0},").format(claim.holder_name|e) }}</p>
+	<p>{{ _("We are sorry about your loss of {0}. We received your claim {1} under policy {2}.").format(loss, "<b>" ~ claim.name ~ "</b>", claim.policy) }}</p>
+	{% if due %}<p>{{ _("An adjuster will look at it and we aim to decide by {0}.").format(due) }}</p>{% endif %}
+	<p>{{ _("Please keep photos, invoices and estimates: we may ask for them.") }}</p>
+	<p style="margin: 18px 0;"><a href="{{ link }}" style="background: #1c3d7a; color: #fff; padding: 9px 18px; border-radius: 6px; text-decoration: none; font-weight: 600;">{{ _("Follow your claim") }}</a></p>
+</div>

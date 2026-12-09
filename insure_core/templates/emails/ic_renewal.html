@@ -1,0 +1,7 @@
+<div style="font-family: -apple-system, 'Segoe UI', Arial, sans-serif; color: #1f2937; font-size: 14px; line-height: 1.55;">
+	<p>{{ _("Hello {0},").format(quote.holder_name|e) }}</p>
+	<p>{{ _("Your policy {0} ends soon. Here is your renewal quote {1} for cover from {2}.").format(quote.renewal_of, quote.name, start) }}</p>
+	<p style="font-size: 16px;">{{ _("Renewal premium: {0}").format("<b>" ~ frappe.utils.fmt_money(quote.gross_premium, currency=settings.currency) ~ "</b>") }}</p>
+	{% if quote.ncd_percent %}<p style="padding: 10px 12px; background: #ebfbee; border-radius: 6px; color: #2b8a3e;">{{ _("Your no-claim discount is now {0}%.").format(quote.ncd_percent|round(0)|int) }}</p>{% endif %}
+	<p style="margin: 18px 0;"><a href="{{ link }}" style="background: #1c3d7a; color: #fff; padding: 9px 18px; border-radius: 6px; text-decoration: none; font-weight: 600;">{{ _("View your policies") }}</a></p>
+</div>

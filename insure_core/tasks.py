@@ -34,3 +34,17 @@ def daily():
 		_each(renewals.due_for_renewal(), renewals.make_renewal_quote, _("Renewal quote"))
 	for agent in frappe.get_all("Insure Agent", filters={"is_active": 1}, pluck="name"):
 		billing.refresh_agent(agent)
+
+
+def reminders():
+	"""Morning: premium due reminders and claims past their decision date."""
+	from insure_core.utils import emails, notify
+
+	emails.premium_reminders()
+	notify.overdue_claim_decisions()
+
+
+def send_daily_digest():
+	from insure_core.utils import emails, reports
+
+	emails.daily_digest(reports.digest_figures())
