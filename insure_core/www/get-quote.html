@@ -43,7 +43,7 @@
 		};
 		const form = document.querySelector(".ic-quote-form"), contact = document.querySelector(".ic-contact-form"), out = document.querySelector(".ic-price");
 		const esc = (s) => frappe.utils.escape_html(String(s == null ? "" : s));
-		const money = (v) => format_currency(v, cur);
+		const money = (v) => cur + " " + Number(v || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 		let last = null;
 		function coverages() {
 			const p = products.find((x) => x.name === form.product.value);
