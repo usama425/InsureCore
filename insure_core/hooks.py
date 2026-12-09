@@ -22,6 +22,8 @@ web_include_css = "/assets/insure_core/css/insure_core_web.css"
 
 # Installation
 after_install = "insure_core.install.after_install"
+after_migrate = "insure_core.install.after_migrate"
+before_uninstall = "insure_core.install.before_uninstall"
 before_tests = "insure_core.install.before_tests"
 
 # An agent sees their own book; a policyholder their own invoices, receipts and claims
@@ -51,4 +53,21 @@ has_permission = {
 		"Insure Endorsement",
 		"Insure Referral",
 	)
+}
+
+# Optional ERPNext accounting: draft Journal Entries, and an entry cancelled in accounts frees its source
+_posting = {
+	"on_submit": "insure_core.utils.accounting.on_submit",
+	"before_cancel": "insure_core.utils.accounting.before_cancel",
+}
+doc_events = {
+	"Insure Premium Invoice": _posting,
+	"Insure Premium Receipt": _posting,
+	"Insure Claim Payment": _posting,
+	"Insure Claim Recovery": _posting,
+	"Insure Commission Statement": _posting,
+	"Journal Entry": {
+		"on_cancel": "insure_core.utils.accounting.on_journal_entry_cancel",
+		"on_trash": "insure_core.utils.accounting.on_journal_entry_trash",
+	},
 }
