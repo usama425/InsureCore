@@ -25,7 +25,7 @@
   },
   {
    "fieldname": "coverage_code",
-   "fieldtype": "Data",
+   "fieldtype": "Autocomplete",
    "label": "Coverage Code",
    "reqd": 1,
    "in_list_view": 1,
