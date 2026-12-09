@@ -182,6 +182,9 @@ def after_insert(doc) -> None:
 			doc.db_set("adjuster", user, update_modified=False)
 			assign(doc, user)
 	refresh_policy_claims(doc.policy)
+	from insure_core.utils import notify
+
+	notify.claim_received(doc)
 
 
 def pick_adjuster() -> str | None:
