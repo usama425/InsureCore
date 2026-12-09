@@ -1,0 +1,24 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+<div class="ic-web">
+	{%- macro m(v) %}{{ frappe.utils.fmt_money(v or 0, currency=currency) }}{% endmacro -%}
+	<h1>{{ _("My Claims") }}</h1>
+	<p class="lead"><a class="btn btn-sm btn-primary" href="/file-claim">{{ _("Report a claim") }}</a></p>
+	{% if not claims %}
+	<p>{{ _("You have not made any claims.") }}</p>
+	{% else %}
+	<table class="ic-table-web">
+		<tr><th>{{ _("Claim") }}</th><th>{{ _("Policy") }}</th><th>{{ _("Loss") }}</th><th>{{ _("Coverage") }}</th><th class="num">{{ _("Claimed") }}</th><th class="num">{{ _("Settlement") }}</th><th class="num">{{ _("Paid") }}</th><th>{{ _("Status") }}</th><th></th></tr>
+		{% for c in claims %}
+		<tr>
+			<td>{{ c.name }}</td><td><a href="/my-policies/{{ c.policy }}">{{ c.policy }}</a></td><td>{{ frappe.utils.formatdate(c.loss_date) }}</td><td>{{ c.coverage_name }}</td>
+			<td class="num">{{ m(c.claimed_amount) }}</td><td class="num">{% if c.approved_amount %}{{ m(c.approved_amount) }}{% else %}—{% endif %}</td><td class="num">{{ m(c.paid_amount) }}</td>
+			<td><span class="ic-status {{ c.status|replace(' ', '-') }}">{{ _(c.status) }}</span>{% if c.status == "Rejected" and c.rejection_reason %}<div class="meta">{{ c.rejection_reason|e }}</div>{% endif %}</td>
+			<td>{% if c.status in ("Approved", "Partly Paid", "Settled", "Rejected", "Closed") %}<a href="/api/method/insure_core.portal.download?doctype=Insure%20Claim&name={{ c.name }}&what=letter">{{ _("Letter") }}</a>{% else %}{% endif %}</td>
+		</tr>
+		{% endfor %}
+	</table>
+	{% endif %}
+</div>
+{% endblock %}

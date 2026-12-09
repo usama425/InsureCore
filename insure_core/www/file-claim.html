@@ -1,0 +1,77 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+<div class="ic-web">
+	<h1>{{ _("Report a Claim") }}</h1>
+	{% if not policies %}
+	<p class="lead">{{ _("You have no policy to claim on. Please contact us if you think this is wrong.") }}</p>
+	{% else %}
+	<p class="lead">{{ _("Tell us what happened. An adjuster will contact you; keep photos, invoices and estimates.") }}</p>
+	<form class="ic-form ic-claim-form">
+		<div class="form-group"><label>{{ _("Policy") }}</label>
+			<select class="form-control" name="policy" required>
+				{% for p in policies %}<option value="{{ p.name }}" {% if p.name == selected %}selected{% else %}{% endif %}>{{ p.name }} · {{ p.product }}</option>{% endfor %}
+			</select></div>
+		<div class="form-group"><label>{{ _("Coverage") }}</label><select class="form-control" name="coverage_code" required></select></div>
+		<div class="form-group"><label>{{ _("Date of the loss") }}</label><input class="form-control" type="date" name="loss_date" required max="{{ frappe.utils.nowdate() }}"></div>
+		<div class="form-group"><label>{{ _("Amount you claim") }}</label><input class="form-control" type="number" min="1" step="0.01" name="claimed_amount" required></div>
+		<div class="form-group"><label>{{ _("Cause") }}</label><input class="form-control" name="cause" maxlength="140" required placeholder="{{ _('e.g. collision, burst pipe, theft') }}"></div>
+		<div class="form-group"><label>{{ _("Where it happened") }}</label><input class="form-control" name="loss_location" maxlength="140"></div>
+		<div class="form-group full"><label>{{ _("What happened") }}</label><textarea class="form-control" name="description" rows="5" required></textarea></div>
+		<div class="full ic-docs"></div>
+		<div class="full"><button type="button" class="btn btn-sm btn-default ic-add-doc">{{ _("Add a photo or document") }}</button></div>
+		<div class="full"><button type="submit" class="btn btn-primary">{{ _("Send claim") }}</button></div>
+	</form>
+	<div class="ic-done"></div>
+	<script>
+	frappe.ready(function () {
+		const policies = {{ policies | tojson }};
+		const types = {{ document_types | tojson }};
+		const T = { read: {{ _("A file could not be read.") | tojson }}, sent: {{ _("Thank you. Your claim {0} is reported; we have emailed you a confirmation.") | tojson }}, mine: {{ _("My Claims") | tojson }} };
+		const form = document.querySelector(".ic-claim-form");
+		const docs = form.querySelector(".ic-docs");
+		const esc = (s) => frappe.utils.escape_html(String(s == null ? "" : s));
+		function fill_coverages() {
+			const policy = policies.find((p) => p.name === form.policy.value);
+			form.coverage_code.innerHTML = (policy ? policy.coverages : []).map((c) => '<option value="' + esc(c.coverage_code) + '">' + esc(c.coverage_name) + "</option>").join("");
+		}
+		function add_doc() {
+			const row = document.createElement("div");
+			row.className = "ic-form";
+			row.innerHTML = '<div class="form-group"><select class="form-control ic-doc-type">' + types.map((t) => "<option>" + esc(t) + "</option>").join("") + "</select></div>"
+				+ '<div class="form-group"><input class="form-control ic-doc-file" type="file" accept=".pdf,.png,.jpg,.jpeg,.heic,.webp,.doc,.docx"></div>';
+			docs.appendChild(row);
+		}
+		function read(file) {
+			return new Promise(function (resolve, reject) {
+				const reader = new FileReader();
+				reader.onload = function () { resolve(reader.result); };
+				reader.onerror = function () { reject(T.read); };
+				reader.readAsDataURL(file);
+			});
+		}
+		form.policy.addEventListener("change", fill_coverages);
+		form.querySelector(".ic-add-doc").addEventListener("click", add_doc);
+		fill_coverages();
+		add_doc();
+		form.addEventListener("submit", async function (e) {
+			e.preventDefault();
+			const data = new FormData(form);
+			const documents = [];
+			for (const row of docs.children) {
+				const file = row.querySelector(".ic-doc-file").files[0];
+				if (file) documents.push({ document_type: row.querySelector(".ic-doc-type").value, file_name: file.name, data: await read(file) });
+			}
+			const args = { documents: documents };
+			["policy", "coverage_code", "loss_date", "claimed_amount", "cause", "loss_location", "description"].forEach((k) => (args[k] = data.get(k)));
+			frappe.call({ method: "insure_core.portal.file_claim", type: "POST", freeze: true, args: args, callback: function (r) {
+				if (!r.message) return;
+				form.style.display = "none";
+				document.querySelector(".ic-done").innerHTML = '<div class="ic-result">' + esc(T.sent.replace("{0}", r.message)) + ' <a href="/my-claims">' + esc(T.mine) + "</a></div>";
+			} });
+		});
+	});
+	</script>
+	{% endif %}
+</div>
+{% endblock %}

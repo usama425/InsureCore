@@ -1,0 +1,26 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+<div class="ic-web">
+	<h1>{{ _("My Policies") }}</h1>
+	{% if not holder %}
+	<p class="lead">{{ _("Your account is not linked to a policyholder yet. Please contact us.") }}</p>
+	{% elif not policies %}
+	<p class="lead">{{ _("You have no policies with us yet.") }} <a href="/get-quote">{{ _("Get a quote") }}</a></p>
+	{% else %}
+	<p class="lead">{{ _("Hello {0}.").format(holder.holder_name|e) }} <a href="/my-claims">{{ _("My claims") }}</a> · <a href="/file-claim">{{ _("Report a claim") }}</a></p>
+	<div class="ic-cards">
+		{% for p in policies %}
+		<a class="ic-card-web" href="/my-policies/{{ p.name }}" style="color: inherit; text-decoration: none;">
+			<span class="ic-status {{ p.status|replace(' ', '-') }}">{{ _(p.status) }}</span>
+			<h3>{{ p.product }}</h3>
+			<div class="meta">{{ p.name }}</div>
+			<div class="meta">{{ frappe.utils.formatdate(p.start_date) }} – {{ frappe.utils.formatdate(p.end_date) }}</div>
+			<div style="margin-top: 8px;">{{ _("Sum insured") }}: <b>{{ frappe.utils.fmt_money(p.sum_insured, currency=currency) }}</b></div>
+			{% if p.outstanding_amount > 0 %}<div class="ic-bad" style="margin-top: 4px;">{{ _("To pay: {0}").format(frappe.utils.fmt_money(p.outstanding_amount, currency=currency)) }}</div>{% else %}<div class="ic-ok" style="margin-top: 4px;">{{ _("Paid up") }}</div>{% endif %}
+		</a>
+		{% endfor %}
+	</div>
+	{% endif %}
+</div>
+{% endblock %}

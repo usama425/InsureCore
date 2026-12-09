@@ -1,0 +1,90 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+<div class="ic-web">
+	<h1>{{ _("Get a Quote") }}</h1>
+	{% if not products %}
+	<p class="lead">{{ _("Online quotes are not available at the moment. Please call us.") }}</p>
+	{% else %}
+	<p class="lead">{{ _("See your premium in seconds, then ask {0} for a firm quote.").format(insurer|e) }}</p>
+	<form class="ic-form ic-quote-form">
+		<div class="form-group"><label>{{ _("Insurance") }}</label>
+			<select class="form-control" name="product">{% for p in products %}<option value="{{ p.name }}">{{ p.product_name }}</option>{% endfor %}</select></div>
+		<div class="form-group"><label>{{ _("Sum insured") }} ({{ currency }})</label><input class="form-control" type="number" min="1" step="1" name="sum_insured" required></div>
+		<div class="form-group"><label>{{ _("Cover starts") }}</label><input class="form-control" type="date" name="start_date" value="{{ frappe.utils.nowdate() }}" min="{{ frappe.utils.nowdate() }}"></div>
+		<div class="form-group"><label>{{ _("Your date of birth") }}</label><input class="form-control" type="date" name="birth_date"></div>
+		<div class="form-group"><label>{{ _("What to insure") }}</label><input class="form-control" name="item_description" maxlength="140" placeholder="{{ _('e.g. Toyota Corolla, 3-bedroom house') }}"></div>
+		<div class="form-group"><label>{{ _("Year made or built") }}</label><input class="form-control" type="number" min="1900" max="2100" name="risk_year"></div>
+		<div class="form-group"><label>{{ _("Zone or city") }}</label><input class="form-control" name="zone" maxlength="60"></div>
+		<div class="form-group"><label>{{ _("Years without a claim") }}</label><input class="form-control" type="number" min="0" max="10" name="claim_free_years" value="0"></div>
+		<div class="form-group"><label>{{ _("Pay by") }}</label>
+			<select class="form-control" name="instalment_plan"><option value="">{{ _("One payment") }}</option>{% for p in plans %}{% if p.instalments > 1 %}<option value="{{ p.name }}">{{ p.name }}</option>{% endif %}{% endfor %}</select></div>
+		<div class="form-group full ic-coverages"></div>
+		<div class="full"><button type="submit" class="btn btn-primary">{{ _("Show my premium") }}</button></div>
+	</form>
+	<div class="ic-result ic-price" style="display: none;"></div>
+	<form class="ic-form ic-contact-form" style="display: none; margin-top: 16px;">
+		{% if not logged_in %}
+		<div class="form-group"><label>{{ _("Full name") }}</label><input class="form-control" name="full_name" maxlength="140" required></div>
+		<div class="form-group"><label>{{ _("Email") }}</label><input class="form-control" type="email" name="email" required></div>
+		<div class="form-group"><label>{{ _("Mobile") }}</label><input class="form-control" name="mobile" maxlength="30"></div>
+		<div class="form-group"><label>{{ _("City") }}</label><input class="form-control" name="city" maxlength="140"></div>
+		{% else %}{% endif %}
+		<div class="full"><button type="submit" class="btn btn-primary">{{ _("Send me a firm quote") }}</button></div>
+	</form>
+	<script>
+	frappe.ready(function () {
+		const products = {{ products | tojson }};
+		const cur = {{ currency | tojson }};
+		const T = {
+			total: {{ _("Your premium") | tojson }}, net: {{ _("Net premium") | tojson }}, fee: {{ _("Policy fee") | tojson }}, tax: {{ _("Tax") | tojson }},
+			refer: {{ _("An underwriter will look at this risk before we can confirm the price.") | tojson }},
+			quoted: {{ _("Quote {0} is on its way to your email.") | tojson }}, referred: {{ _("Thank you. Quote {0} is with an underwriter; we will email you soon.") | tojson }},
+		};
+		const form = document.querySelector(".ic-quote-form"), contact = document.querySelector(".ic-contact-form"), out = document.querySelector(".ic-price");
+		const esc = (s) => frappe.utils.escape_html(String(s == null ? "" : s));
+		const money = (v) => format_currency(v, cur);
+		let last = null;
+		function coverages() {
+			const p = products.find((x) => x.name === form.product.value);
+			form.querySelector(".ic-coverages").innerHTML = (p ? p.coverages : []).map((c) =>
+				'<label style="margin-right: 14px;"><input type="checkbox" value="' + esc(c.coverage_code) + '" checked ' + (c.is_mandatory ? "disabled" : "") + "> " + esc(c.coverage_name) + "</label>").join("");
+		}
+		function inputs() {
+			const d = new FormData(form), r = {};
+			["product", "sum_insured", "start_date", "birth_date", "item_description", "risk_year", "zone", "claim_free_years", "instalment_plan"].forEach((k) => (r[k] = d.get(k)));
+			r.coverages = Array.from(form.querySelectorAll(".ic-coverages input:checked")).map((i) => i.value);
+			const p = products.find((x) => x.name === r.product);
+			r.item_type = p && p.risk_type === "Vehicle" ? "Vehicle" : p && p.risk_type === "Property" ? "Building" : p && p.risk_type === "Person" ? "Person" : "Other";
+			return r;
+		}
+		form.product.addEventListener("change", coverages);
+		coverages();
+		form.addEventListener("submit", function (e) {
+			e.preventDefault();
+			last = inputs();
+			frappe.call({ method: "insure_core.portal.price_online", args: { ...last, coverages: JSON.stringify(last.coverages) }, callback: function (r) {
+				const q = r.message;
+				if (!q) return;
+				out.style.display = "block";
+				out.innerHTML = "<div>" + esc(T.total) + '</div><div class="ic-big">' + money(q.gross_premium) + "</div>"
+					+ '<div class="meta">' + esc(T.net) + " " + money(q.net_premium) + " · " + esc(T.fee) + " " + money(q.policy_fee) + " · " + esc(T.tax) + " " + money(q.premium_tax) + "</div>"
+					+ (q.needs_underwriter ? '<p class="ic-bad" style="margin-top: 8px;">' + esc(T.refer) + "</p>" : "");
+				contact.style.display = "grid";
+			} });
+		});
+		contact.addEventListener("submit", function (e) {
+			e.preventDefault();
+			const d = new FormData(contact), details = {};
+			["full_name", "email", "mobile", "city"].forEach((k) => (details[k] = d.get(k)));
+			frappe.call({ method: "insure_core.portal.request_quote", type: "POST", freeze: true, args: { details: JSON.stringify(details), risk: JSON.stringify(last || inputs()) }, callback: function (r) {
+				if (!r.message) return;
+				contact.style.display = "none";
+				out.innerHTML = "<p>" + esc((r.message.status === "Referred" ? T.referred : T.quoted).replace("{0}", r.message.quote)) + "</p>";
+			} });
+		});
+	});
+	</script>
+	{% endif %}
+</div>
+{% endblock %}
