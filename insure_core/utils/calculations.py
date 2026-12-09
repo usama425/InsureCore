@@ -337,16 +337,19 @@ def cancellation(
 	claims_paid=0.0,
 	no_refund_after_claim=True,
 	term_months=12,
+	pro_rata_earned=None,
 ) -> dict:
 	"""Earned premium at cancellation and what is still owed (+) or refunded (-) on what was billed.
 
 	Pro rata keeps the premium for the days on cover. Short rate keeps the table's % of the annual
 	premium (never less than pro rata). With a paid claim the whole premium is earned when the
-	product says so.
+	product says so. `pro_rata_earned` replaces the pro-rata share when mid-term changes made the
+	premium differ across the term (see earned_with_changes).
 	"""
 	net, billed = float(net_premium or 0), float(billed_net or 0)
 	notes = []
-	pro_rata_earned = net * (1 - unexpired_fraction(start, end, effective))
+	if pro_rata_earned is None:
+		pro_rata_earned = net * (1 - unexpired_fraction(start, end, effective))
 	if float(claims_paid or 0) and no_refund_after_claim:
 		earned = net
 		notes.append("A claim was paid: the full premium is earned")
@@ -373,6 +376,23 @@ def cancellation(
 		"adjustment": adjustment,
 		"notes": notes,
 	}
+
+
+def earned_with_changes(net, start, end, effective, changes=()) -> float:
+	"""Pro-rata premium earned before `effective` when endorsements changed the annual premium.
+
+	`changes` are (effective date, change in the term premium) pairs: each one earns from its own date.
+	"""
+	total = days_inclusive(start, end)
+
+	def share(since):
+		since = max(to_date(since), to_date(start))
+		return max((to_date(effective) - since).days, 0) / total
+
+	earned = float(net or 0) * share(start)
+	for since, delta in changes:
+		earned += float(delta or 0) * share(since)
+	return money(earned)
 
 
 # ---------------------------------------------------------------- claims

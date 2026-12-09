@@ -25,6 +25,11 @@ frappe.ui.form.on("Insure Quote", {
 				if (r.message && r.message.name) frm.add_custom_button(__("Referral"), () => frappe.set_route("Form", "Insure Referral", r.message.name));
 			});
 		}
+		if (s === "Accepted") {
+			frm.add_custom_button(__("Make Policy"), () =>
+				insure_core.call("make_policy", { quote: frm.doc.name }).then((name) => frappe.set_route("Form", "Insure Policy", name))
+			).addClass("btn-primary");
+		}
 		if (frm.doc.policy) frm.add_custom_button(__("Policy"), () => frappe.set_route("Form", "Insure Policy", frm.doc.policy));
 		if (["Quoted", "Accepted"].includes(s)) frm.add_custom_button(__("Print Quote"), () => window.open(insure_core.print_url(frm.doctype, frm.doc.name, "Insure Quote")));
 	},

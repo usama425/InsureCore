@@ -3,7 +3,7 @@
 import frappe
 from frappe import _
 
-from insure_core.utils import parties, underwriting
+from insure_core.utils import parties, policies, underwriting
 
 
 def _doc(doctype: str, name: str, ptype: str = "write"):
@@ -40,3 +40,14 @@ def decide_referral(
 ) -> str:
 	doc = _doc("Insure Referral", referral)
 	return underwriting.decide_referral(doc, decision, loading, conditions, notes).status
+
+
+@frappe.whitelist()
+def make_policy(quote: str) -> str:
+	return policies.make_policy(_doc("Insure Quote", quote))
+
+
+# ---------------------------------------------------------------- policies
+@frappe.whitelist()
+def refresh_policy(policy: str) -> str:
+	return policies.refresh(_doc("Insure Policy", policy, "read"))
