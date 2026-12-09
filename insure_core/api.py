@@ -222,3 +222,14 @@ def claims_board(only_mine: int = 0) -> list[dict]:
 		order_by="reported_on asc",
 		limit_page_length=500,
 	)
+
+
+# ---------------------------------------------------------------- demo
+@frappe.whitelist(methods=["POST"])
+def load_demo() -> dict:
+	"""Sample products, policyholders, policies and claims made through the real flows."""
+	from insure_core.utils import demo
+	from insure_core.utils.roles import MANAGER
+
+	require(MANAGER)
+	return demo.load()

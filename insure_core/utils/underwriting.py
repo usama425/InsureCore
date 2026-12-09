@@ -234,7 +234,7 @@ def issue(doc) -> str:
 def accept(doc) -> None:
 	if doc.status != "Quoted":
 		frappe.throw(_("Only a Quoted quote can be accepted."))
-	if doc.valid_till and getdate(doc.valid_till) < getdate(nowdate()):
+	if doc.valid_till and getdate(doc.valid_till) < getdate(nowdate()) and not frappe.flags.in_insure_demo:
 		doc.db_set("status", "Expired")
 		frappe.throw(_("This quote expired on {0}.").format(frappe.format(doc.valid_till, "Date")))
 	doc.status = "Accepted"
