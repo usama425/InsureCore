@@ -79,3 +79,13 @@ scheduler_events = {
 		"0 8 * * *": ["insure_core.tasks.reminders", "insure_core.tasks.send_daily_digest"],
 	},
 }
+
+jinja = {
+	"methods": [
+		"insure_core.utils.jinja.insure_company",
+		"insure_core.utils.jinja.insure_in_words",
+		"insure_core.utils.jinja.insure_verify_url",
+		"insure_core.utils.jinja.insure_qr",
+		"insure_core.utils.jinja.insure_policy_claims",
+	],
+}
