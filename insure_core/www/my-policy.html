@@ -1,0 +1,50 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+<div class="ic-web">
+	{% if not policy %}
+	<h1>{{ _("Policy not found") }}</h1>
+	<p class="lead"><a href="/my-policies">{{ _("Back to my policies") }}</a></p>
+	{% else %}
+	{%- macro m(v) %}{{ frappe.utils.fmt_money(v or 0, currency=currency) }}{% endmacro -%}
+	{%- set dl = "/api/method/insure_core.portal.download?doctype=" -%}
+	<h1>{{ policy.product }} <span class="ic-status {{ policy.status|replace(' ', '-') }}">{{ _(policy.status) }}</span></h1>
+	<p class="lead">{{ policy.name }} · {{ frappe.utils.formatdate(policy.start_date) }} – {{ frappe.utils.formatdate(policy.end_date) }}</p>
+	<p>
+		<a class="btn btn-sm btn-default" href="{{ dl }}Insure%20Policy&name={{ policy.name }}&what=schedule">{{ _("Policy schedule (PDF)") }}</a>
+		<a class="btn btn-sm btn-default" href="{{ dl }}Insure%20Policy&name={{ policy.name }}&what=certificate">{{ _("Certificate (PDF)") }}</a>
+		{% if can_claim %}<a class="btn btn-sm btn-primary" href="/file-claim?policy={{ policy.name }}">{{ _("Report a claim") }}</a>{% endif %}
+	</p>
+	{% if policy.status in ("In Grace", "Lapsed") %}
+	<div class="ic-result" style="border-color: #fecaca; background: #fef2f2;">{% if policy.status == "In Grace" %}{{ _("A premium is overdue. Please pay {0} to keep your cover.").format(m(policy.outstanding_amount)) }}{% else %}{{ _("This policy has lapsed because the premium was not paid. Contact us to reinstate it.") }}{% endif %}</div>
+	{% endif %}
+
+	<h3>{{ _("Your cover") }}</h3>
+	<table class="ic-table-web">
+		<tr><th>{{ _("Coverage") }}</th><th class="num">{{ _("Limit") }}</th><th class="num">{{ _("Deductible") }}</th></tr>
+		{% for c in policy.coverages %}<tr><td>{{ c.coverage_name }}</td><td class="num">{{ m(c.limit_amount) }}</td><td class="num">{% if c.deductible %}{{ m(c.deductible) }}{% else %}—{% endif %}</td></tr>{% endfor %}
+	</table>
+	{% if policy.risk_items %}
+	<h3>{{ _("What is insured") }}</h3>
+	<table class="ic-table-web">
+		{% for r in policy.risk_items %}<tr><td>{{ _(r.item_type) }}</td><td>{{ r.description|e }}</td><td>{{ (r.identifier or "")|e }}</td><td class="num">{{ m(r.value) }}</td></tr>{% endfor %}
+	</table>
+	{% endif %}
+
+	<h3>{{ _("Premium") }}</h3>
+	<table class="ic-table-web">
+		<tr><th>{{ _("Invoice") }}</th><th>{{ _("Due") }}</th><th class="num">{{ _("Amount") }}</th><th class="num">{{ _("To pay") }}</th><th>{{ _("Status") }}</th><th></th></tr>
+		{% for i in invoices %}<tr><td>{{ i.name }}</td><td>{{ frappe.utils.formatdate(i.due_date) }}</td><td class="num">{{ m(i.grand_total) }}</td><td class="num">{{ m(i.outstanding_amount) }}</td><td><span class="ic-status {{ i.status|replace(' ', '-') }}">{{ _(i.status) }}</span></td><td><a href="{{ dl }}Insure%20Premium%20Invoice&name={{ i.name }}&what=invoice">PDF</a></td></tr>{% endfor %}
+		{% if not invoices %}<tr><td colspan="6">{{ _("No invoices yet.") }}</td></tr>{% endif %}
+	</table>
+	<p class="meta">{% if policy.paid_to_date %}{{ _("Paid up to {0}.").format(frappe.utils.formatdate(policy.paid_to_date)) }}{% else %}{{ _("No premium paid yet.") }}{% endif %}</p>
+
+	<h3>{{ _("Claims") }}</h3>
+	<table class="ic-table-web">
+		<tr><th>{{ _("Claim") }}</th><th>{{ _("Loss") }}</th><th>{{ _("Coverage") }}</th><th class="num">{{ _("Claimed") }}</th><th class="num">{{ _("Paid") }}</th><th>{{ _("Status") }}</th></tr>
+		{% for c in claims %}<tr><td>{{ c.name }}</td><td>{{ frappe.utils.formatdate(c.loss_date) }}</td><td>{{ c.coverage_name }}</td><td class="num">{{ m(c.claimed_amount) }}</td><td class="num">{{ m(c.paid_amount) }}</td><td><span class="ic-status {{ c.status|replace(' ', '-') }}">{{ _(c.status) }}</span></td></tr>{% endfor %}
+		{% if not claims %}<tr><td colspan="6">{{ _("No claims on this policy.") }}</td></tr>{% endif %}
+	</table>
+	{% endif %}
+</div>
+{% endblock %}

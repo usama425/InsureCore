@@ -1,0 +1,28 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+<div class="ic-web">
+	<h1>{{ _("Check a Certificate of Insurance") }}</h1>
+	<p class="lead">{{ _("Enter the policy number and the verification code printed on the certificate.") }}</p>
+	<form class="ic-form" method="get">
+		<div class="form-group"><label>{{ _("Policy number") }}</label><input class="form-control" name="policy" value="{{ policy|e }}" required></div>
+		<div class="form-group"><label>{{ _("Verification code") }}</label><input class="form-control" name="code" value="{{ code|e }}" placeholder="XXXX-XXXX-XXXX" required></div>
+		<div class="full"><button class="btn btn-primary" type="submit">{{ _("Check") }}</button></div>
+	</form>
+	{% if result %}
+	{% if result.valid %}
+	<div class="ic-result">
+		{% if result.in_force %}<div class="ic-ok">{{ _("This policy is in force.") }}</div>{% else %}<div class="ic-bad">{{ _("This policy is genuine but not in force today ({0}).").format(_(result.status)) }}</div>{% endif %}
+		<table class="ic-table-web">
+			<tr><td>{{ _("Policy") }}</td><td><b>{{ result.policy }}</b></td></tr>
+			<tr><td>{{ _("Insured") }}</td><td>{{ result.holder|e }}</td></tr>
+			<tr><td>{{ _("Product") }}</td><td>{{ result.product|e }}</td></tr>
+			<tr><td>{{ _("Period") }}</td><td>{{ frappe.utils.formatdate(result.start_date) }} – {{ frappe.utils.formatdate(result.end_date) }}</td></tr>
+		</table>
+	</div>
+	{% else %}
+	<div class="ic-result" style="border-color: #fecaca; background: #fef2f2;"><span class="ic-bad">{{ _("We could not match this policy number and code. The certificate may not be genuine.") }}</span></div>
+	{% endif %}
+	{% else %}{% endif %}
+</div>
+{% endblock %}
