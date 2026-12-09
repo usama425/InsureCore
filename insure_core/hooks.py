@@ -71,3 +71,10 @@ doc_events = {
 		"on_trash": "insure_core.utils.accounting.on_journal_entry_trash",
 	},
 }
+
+scheduler_events = {
+	"cron": {
+		# quotes, instalment invoices, policy status and renewal quotes, early in the morning
+		"30 1 * * *": ["insure_core.tasks.daily"],
+	},
+}
