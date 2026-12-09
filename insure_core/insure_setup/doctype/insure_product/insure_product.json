@@ -1,0 +1,317 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "field:product_name",
+ "creation": "2026-12-09 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "details_tab",
+  "product_name",
+  "product_code",
+  "line",
+  "risk_type",
+  "is_active",
+  "sell_online",
+  "cb_1",
+  "term_months",
+  "min_premium",
+  "max_sum_insured",
+  "auto_accept_limit",
+  "waiting_period_days",
+  "coverage_section",
+  "coverages",
+  "rating_tab",
+  "rating_factors",
+  "rating_section",
+  "ncd_scale",
+  "ncd_step_back",
+  "cb_2",
+  "claim_loading_percent",
+  "max_loss_ratio_percent",
+  "terms_tab",
+  "cancellation_method",
+  "cancellation_fee",
+  "no_refund_after_claim",
+  "short_rate_table",
+  "cb_3",
+  "commission_percent",
+  "renewal_commission_percent",
+  "allow_installments",
+  "wording_section",
+  "terms"
+ ],
+ "fields": [
+  {
+   "fieldname": "details_tab",
+   "fieldtype": "Tab Break",
+   "label": "Product"
+  },
+  {
+   "fieldname": "product_name",
+   "fieldtype": "Data",
+   "label": "Product Name",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1,
+   "in_global_search": 1
+  },
+  {
+   "fieldname": "product_code",
+   "fieldtype": "Data",
+   "label": "Product Code",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "line",
+   "fieldtype": "Link",
+   "label": "Line",
+   "options": "Insure Line",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "risk_type",
+   "fieldtype": "Data",
+   "label": "Risk Type",
+   "fetch_from": "line.risk_type",
+   "read_only": 1
+  },
+  {
+   "fieldname": "is_active",
+   "fieldtype": "Check",
+   "label": "Active",
+   "default": "1",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "sell_online",
+   "fieldtype": "Check",
+   "label": "Quote on the Website"
+  },
+  {
+   "fieldname": "cb_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "term_months",
+   "fieldtype": "Int",
+   "label": "Term (months)",
+   "default": "12",
+   "reqd": 1
+  },
+  {
+   "fieldname": "min_premium",
+   "fieldtype": "Currency",
+   "label": "Minimum Premium"
+  },
+  {
+   "fieldname": "max_sum_insured",
+   "fieldtype": "Currency",
+   "label": "Maximum Sum Insured"
+  },
+  {
+   "fieldname": "auto_accept_limit",
+   "fieldtype": "Currency",
+   "label": "Accept without Referral up to",
+   "description": "Quotes above this sum insured go to an underwriter. Empty means no limit."
+  },
+  {
+   "fieldname": "waiting_period_days",
+   "fieldtype": "Int",
+   "label": "Waiting Period (days)",
+   "description": "Losses in the first days of a new policy are not covered (health and life products)."
+  },
+  {
+   "fieldname": "coverage_section",
+   "fieldtype": "Section Break",
+   "label": "Coverages"
+  },
+  {
+   "fieldname": "coverages",
+   "fieldtype": "Table",
+   "label": "Coverages",
+   "options": "Insure Product Coverage",
+   "reqd": 1
+  },
+  {
+   "fieldname": "rating_tab",
+   "fieldtype": "Tab Break",
+   "label": "Rating"
+  },
+  {
+   "fieldname": "rating_factors",
+   "fieldtype": "Table",
+   "label": "Rating Factors",
+   "options": "Insure Rating Factor",
+   "description": "Loadings (+) and discounts (-) on the base premium. One row of each variable applies: the first band that matches."
+  },
+  {
+   "fieldname": "rating_section",
+   "fieldtype": "Section Break",
+   "label": "No-Claim Discount and Renewals"
+  },
+  {
+   "fieldname": "ncd_scale",
+   "fieldtype": "Data",
+   "label": "No-Claim Discount Scale",
+   "default": "0,10,20,25,30,40,50",
+   "description": "Discount % after 0, 1, 2 … claim-free years; the last value is the maximum."
+  },
+  {
+   "fieldname": "ncd_step_back",
+   "fieldtype": "Int",
+   "label": "NCD Steps Lost per Claim",
+   "default": "2"
+  },
+  {
+   "fieldname": "cb_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "claim_loading_percent",
+   "fieldtype": "Percent",
+   "label": "Renewal Loading per Claim %"
+  },
+  {
+   "fieldname": "max_loss_ratio_percent",
+   "fieldtype": "Percent",
+   "label": "Refer Renewals above Loss Ratio %",
+   "default": "150"
+  },
+  {
+   "fieldname": "terms_tab",
+   "fieldtype": "Tab Break",
+   "label": "Terms"
+  },
+  {
+   "fieldname": "cancellation_method",
+   "fieldtype": "Select",
+   "label": "Cancellation Method",
+   "options": "Pro Rata\nShort Rate",
+   "default": "Pro Rata"
+  },
+  {
+   "fieldname": "cancellation_fee",
+   "fieldtype": "Currency",
+   "label": "Cancellation Fee"
+  },
+  {
+   "fieldname": "no_refund_after_claim",
+   "fieldtype": "Check",
+   "label": "No Refund if a Claim Was Paid",
+   "default": "1"
+  },
+  {
+   "fieldname": "short_rate_table",
+   "fieldtype": "Table",
+   "label": "Short Rate Table",
+   "options": "Insure Short Rate",
+   "depends_on": "eval:doc.cancellation_method=='Short Rate'",
+   "description": "Share of the annual premium kept by the insurer after each number of months in force."
+  },
+  {
+   "fieldname": "cb_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "commission_percent",
+   "fieldtype": "Percent",
+   "label": "Default Commission %"
+  },
+  {
+   "fieldname": "renewal_commission_percent",
+   "fieldtype": "Percent",
+   "label": "Renewal Commission %"
+  },
+  {
+   "fieldname": "allow_installments",
+   "fieldtype": "Check",
+   "label": "Allow Instalments",
+   "default": "1"
+  },
+  {
+   "fieldname": "wording_section",
+   "fieldtype": "Section Break",
+   "label": "Policy Wording",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "terms",
+   "fieldtype": "Text Editor",
+   "label": "Policy Wording",
+   "description": "Printed with the policy schedule."
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-12-09 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Insure Setup",
+ "name": "Insure Product",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "Insure Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "Insure Underwriter",
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Insure Claims Adjuster",
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Insure Billing Officer",
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Insure Agent",
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1
+  }
+ ],
+ "search_fields": "product_code,line",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}
