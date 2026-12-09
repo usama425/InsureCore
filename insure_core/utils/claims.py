@@ -254,9 +254,9 @@ def act(doc, action: str, reason: str | None = None, amount=None, notes: str | N
 		if flt(doc.approved_amount) <= 0:
 			frappe.throw(_("Nothing is payable after the deductible: reject the claim instead."))
 		limit = setting_float("adjuster_approval_limit")
-		if (
-			limit and flt(doc.approved_amount) > limit or doc.needs_review and not doc.reviewed
-		) and not is_manager():
+		over_limit = bool(limit) and flt(doc.approved_amount) > limit
+		unreviewed = bool(doc.needs_review) and not doc.reviewed
+		if (over_limit or unreviewed) and not is_manager():
 			doc.status = "Pending Approval"
 		else:
 			_approve(doc)
