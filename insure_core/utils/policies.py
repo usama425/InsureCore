@@ -117,7 +117,8 @@ def before_submit(doc) -> None:
 	quote_status = frappe.db.get_value("Insure Quote", doc.quote, "status")
 	if quote_status not in ("Accepted", "Converted"):
 		frappe.throw(_("Quote {0} is {1}.").format(doc.quote, _(quote_status)))
-	if getdate(doc.start_date) < add_days(nowdate(), -setting_int("grace_days", 30)):
+	backdated = getdate(doc.start_date) < getdate(add_days(nowdate(), -setting_int("grace_days", 30)))
+	if backdated and not frappe.flags.in_insure_demo:
 		frappe.throw(_("A policy cannot start more than the grace period in the past."))
 	doc.issue_date = nowdate()
 	doc.verification_code = calc.verification_code(doc.name, get_encryption_key())
