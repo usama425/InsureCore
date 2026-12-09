@@ -61,4 +61,3 @@ insure_core.ClaimsBoard = class ClaimsBoard {
 		);
 	}
 };
-const ClaimsBoard = insure_core.ClaimsBoard;
