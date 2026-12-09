@@ -284,7 +284,8 @@ def paid_to_date(end, instalments) -> date | None:
 def policy_state(today, start, end, instalments, grace_days: int) -> tuple[str, date | None]:
 	"""Active, In Grace or Lapsed from the oldest unpaid instalment; Expired after the end date.
 
-	Returns the status and the due date of the oldest unpaid instalment that is due.
+	An instalment is overdue the day after its due date. Returns the status and the due date of the
+	oldest overdue instalment.
 	"""
 	today = to_date(today)
 	if today > to_date(end):
@@ -293,7 +294,7 @@ def policy_state(today, start, end, instalments, grace_days: int) -> tuple[str, 
 		to_date(r["due_date"])
 		for r in instalments
 		if r.get("status") != "Cancelled"
-		and to_date(r["due_date"]) <= today
+		and to_date(r["due_date"]) < today
 		and float(r.get("paid_amount") or 0) + EPS < float(r["amount"])
 	]
 	if not overdue:

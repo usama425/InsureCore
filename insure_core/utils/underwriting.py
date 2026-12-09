@@ -182,6 +182,13 @@ def validate_quote(doc) -> None:
 	doc.end_date = calc.term_end(doc.start_date, product.term_months)
 	if not doc.coverages or (before and before.product != doc.product):
 		fill_coverages(doc, product)
+	elif before and flt(before.sum_insured) != flt(doc.sum_insured):
+		# limits set as a share of the sum insured follow it
+		offered = {c.coverage_code: c for c in product.coverages}
+		for row in doc.coverages:
+			cov = offered.get(row.coverage_code)
+			if cov and not flt(cov.limit_amount):
+				row.limit_amount = calc.coverage_limit(cov.as_dict(), doc.sum_insured)
 	codes = {c.coverage_code for c in product.coverages}
 	for row in doc.coverages:
 		if row.coverage_code not in codes:
