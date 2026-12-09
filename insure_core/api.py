@@ -1,0 +1,42 @@
+"""Whitelisted endpoints of the desk screens. Each checks the document permission it acts on."""
+
+import frappe
+from frappe import _
+
+from insure_core.utils import parties, underwriting
+
+
+def _doc(doctype: str, name: str, ptype: str = "write"):
+	doc = frappe.get_doc(doctype, name)
+	doc.check_permission(ptype)
+	return doc
+
+
+# ---------------------------------------------------------------- parties
+@frappe.whitelist()
+def invite_policyholder(policyholder: str) -> str:
+	return parties.ensure_portal_user(_doc("Insure Policyholder", policyholder))
+
+
+# ---------------------------------------------------------------- quotes
+@frappe.whitelist()
+def issue_quote(quote: str) -> str:
+	return underwriting.issue(_doc("Insure Quote", quote))
+
+
+@frappe.whitelist()
+def accept_quote(quote: str) -> None:
+	underwriting.accept(_doc("Insure Quote", quote))
+
+
+@frappe.whitelist()
+def decline_quote(quote: str, reason: str | None = None) -> None:
+	underwriting.decline(_doc("Insure Quote", quote), reason)
+
+
+@frappe.whitelist()
+def decide_referral(
+	referral: str, decision: str, loading: float = 0, conditions: str | None = None, notes: str | None = None
+) -> str:
+	doc = _doc("Insure Referral", referral)
+	return underwriting.decide_referral(doc, decision, loading, conditions, notes).status
