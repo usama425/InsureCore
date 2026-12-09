@@ -3,7 +3,7 @@
 import frappe
 from frappe import _
 
-from insure_core.utils import billing, claims, parties, policies, underwriting
+from insure_core.utils import billing, claims, parties, policies, renewals, underwriting
 
 
 def _doc(doctype: str, name: str, ptype: str = "write"):
@@ -51,6 +51,13 @@ def make_policy(quote: str) -> str:
 @frappe.whitelist()
 def refresh_policy(policy: str) -> str:
 	return policies.refresh(_doc("Insure Policy", policy, "read"))
+
+
+@frappe.whitelist()
+def renew_policy(policy: str) -> str | None:
+	doc = _doc("Insure Policy", policy, "read")
+	frappe.get_doc({"doctype": "Insure Quote"}).check_permission("create")
+	return renewals.make_renewal_quote(doc)
 
 
 # ---------------------------------------------------------------- billing

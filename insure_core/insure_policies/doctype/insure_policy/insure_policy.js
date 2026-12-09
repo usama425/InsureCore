@@ -14,7 +14,12 @@ frappe.ui.form.on("Insure Policy", {
 		}
 		if (["Active", "In Grace"].includes(d.status)) {
 			frm.add_custom_button(__("Claim"), () => frappe.new_doc("Insure Claim", { policy: d.name }), __("Create"));
+			if (!d.renewed_by) {
+				frm.add_custom_button(__("Renewal Quote"), () =>
+					insure_core.call("renew_policy", { policy: d.name }).then((quote) => quote && frappe.set_route("Form", "Insure Quote", quote)), __("Create"));
+			}
 		}
+		if (d.renewed_by) frm.add_custom_button(__("Renewal"), () => frappe.set_route("Form", "Insure Policy", d.renewed_by), __("View"));
 		frm.add_custom_button(__("Endorsements"), () => frappe.set_route("List", "Insure Endorsement", { policy: d.name }), __("View"));
 		frm.add_custom_button(__("Claims"), () => frappe.set_route("List", "Insure Claim", { policy: d.name }), __("View"));
 		frm.add_custom_button(__("Invoices"), () => frappe.set_route("List", "Insure Premium Invoice", { policy: d.name }), __("View"));
