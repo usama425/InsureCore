@@ -1,0 +1,531 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "naming_series:",
+ "creation": "2026-12-09 10:00:00.000000",
+ "default_print_format": "Insure Policy Schedule",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "policy_tab",
+  "naming_series",
+  "policyholder",
+  "holder_name",
+  "product",
+  "line",
+  "risk_type",
+  "agent",
+  "cb_1",
+  "status",
+  "start_date",
+  "end_date",
+  "issue_date",
+  "quote",
+  "is_renewal",
+  "renewal_of",
+  "renewed_by",
+  "risk_section",
+  "sum_insured",
+  "rating_zone",
+  "cb_2",
+  "claim_free_years",
+  "ncd_percent",
+  "verification_code",
+  "risk_items_section",
+  "risk_items",
+  "special_conditions",
+  "coverage_section",
+  "coverages",
+  "beneficiary_section",
+  "beneficiaries",
+  "premium_tab",
+  "net_premium",
+  "policy_fee",
+  "premium_tax",
+  "gross_premium",
+  "cb_3",
+  "instalment_plan",
+  "billed_amount",
+  "paid_amount",
+  "outstanding_amount",
+  "paid_to_date",
+  "next_due_date",
+  "instalment_section",
+  "instalments",
+  "claims_tab",
+  "claims_count",
+  "claims_paid",
+  "loss_ratio",
+  "cb_4",
+  "lapsed_on",
+  "cancelled_on",
+  "cancellation_reason",
+  "refund_amount",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "policy_tab",
+   "fieldtype": "Tab Break",
+   "label": "Policy"
+  },
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "POL-.YYYY.-.#####",
+   "reqd": 1,
+   "hidden": 1,
+   "no_copy": 1,
+   "print_hide": 1,
+   "default": "POL-.YYYY.-.#####"
+  },
+  {
+   "fieldname": "policyholder",
+   "fieldtype": "Link",
+   "label": "Policyholder",
+   "options": "Insure Policyholder",
+   "reqd": 1,
+   "in_standard_filter": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "holder_name",
+   "fieldtype": "Data",
+   "label": "Holder Name",
+   "fetch_from": "policyholder.holder_name",
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "product",
+   "fieldtype": "Link",
+   "label": "Product",
+   "options": "Insure Product",
+   "reqd": 1,
+   "in_standard_filter": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "line",
+   "fieldtype": "Link",
+   "label": "Line",
+   "options": "Insure Line",
+   "fetch_from": "product.line",
+   "in_standard_filter": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "risk_type",
+   "fieldtype": "Data",
+   "label": "Risk Type",
+   "fetch_from": "product.risk_type",
+   "read_only": 1
+  },
+  {
+   "fieldname": "agent",
+   "fieldtype": "Link",
+   "label": "Agent",
+   "options": "Insure Agent",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "cb_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Draft\nActive\nIn Grace\nLapsed\nCancelled\nExpired\nRenewed",
+   "default": "Draft",
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "bold": 1,
+   "no_copy": 1,
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "start_date",
+   "fieldtype": "Date",
+   "label": "Start Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "end_date",
+   "fieldtype": "Date",
+   "label": "End Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "issue_date",
+   "fieldtype": "Date",
+   "label": "Issue Date",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "quote",
+   "fieldtype": "Link",
+   "label": "Quote",
+   "options": "Insure Quote",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "is_renewal",
+   "fieldtype": "Check",
+   "label": "Is Renewal",
+   "read_only": 1
+  },
+  {
+   "fieldname": "renewal_of",
+   "fieldtype": "Link",
+   "label": "Renewal Of",
+   "options": "Insure Policy",
+   "read_only": 1
+  },
+  {
+   "fieldname": "renewed_by",
+   "fieldtype": "Link",
+   "label": "Renewed By",
+   "options": "Insure Policy",
+   "read_only": 1,
+   "no_copy": 1,
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "risk_section",
+   "fieldtype": "Section Break",
+   "label": "Risk"
+  },
+  {
+   "fieldname": "sum_insured",
+   "fieldtype": "Currency",
+   "label": "Sum Insured",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "rating_zone",
+   "fieldtype": "Data",
+   "label": "Zone"
+  },
+  {
+   "fieldname": "cb_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "claim_free_years",
+   "fieldtype": "Int",
+   "label": "Claim Free Years"
+  },
+  {
+   "fieldname": "ncd_percent",
+   "fieldtype": "Percent",
+   "label": "No-Claim Discount %",
+   "read_only": 1
+  },
+  {
+   "fieldname": "verification_code",
+   "fieldtype": "Data",
+   "label": "Verification Code",
+   "read_only": 1,
+   "no_copy": 1,
+   "print_hide": 1,
+   "description": "Printed on the certificate so anyone can check the policy at /verify-policy."
+  },
+  {
+   "fieldname": "risk_items_section",
+   "fieldtype": "Section Break",
+   "label": "Risk Items"
+  },
+  {
+   "fieldname": "risk_items",
+   "fieldtype": "Table",
+   "label": "Risk Items",
+   "options": "Insure Risk Item"
+  },
+  {
+   "fieldname": "special_conditions",
+   "fieldtype": "Small Text",
+   "label": "Special Conditions"
+  },
+  {
+   "fieldname": "coverage_section",
+   "fieldtype": "Section Break",
+   "label": "Coverages"
+  },
+  {
+   "fieldname": "coverages",
+   "fieldtype": "Table",
+   "label": "Coverages",
+   "options": "Insure Policy Coverage",
+   "reqd": 1
+  },
+  {
+   "fieldname": "beneficiary_section",
+   "fieldtype": "Section Break",
+   "label": "Beneficiaries",
+   "depends_on": "eval:doc.risk_type=='Person'"
+  },
+  {
+   "fieldname": "beneficiaries",
+   "fieldtype": "Table",
+   "label": "Beneficiaries",
+   "options": "Insure Beneficiary"
+  },
+  {
+   "fieldname": "premium_tab",
+   "fieldtype": "Tab Break",
+   "label": "Premium"
+  },
+  {
+   "fieldname": "net_premium",
+   "fieldtype": "Currency",
+   "label": "Net Premium",
+   "read_only": 1
+  },
+  {
+   "fieldname": "policy_fee",
+   "fieldtype": "Currency",
+   "label": "Policy Fee",
+   "read_only": 1
+  },
+  {
+   "fieldname": "premium_tax",
+   "fieldtype": "Currency",
+   "label": "Premium Tax",
+   "read_only": 1
+  },
+  {
+   "fieldname": "gross_premium",
+   "fieldtype": "Currency",
+   "label": "Gross Premium",
+   "read_only": 1,
+   "bold": 1
+  },
+  {
+   "fieldname": "cb_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "instalment_plan",
+   "fieldtype": "Link",
+   "label": "Instalment Plan",
+   "options": "Insure Instalment Plan"
+  },
+  {
+   "fieldname": "billed_amount",
+   "fieldtype": "Currency",
+   "label": "Billed",
+   "read_only": 1,
+   "no_copy": 1,
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "paid_amount",
+   "fieldtype": "Currency",
+   "label": "Paid",
+   "read_only": 1,
+   "no_copy": 1,
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "outstanding_amount",
+   "fieldtype": "Currency",
+   "label": "Outstanding",
+   "read_only": 1,
+   "no_copy": 1,
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "paid_to_date",
+   "fieldtype": "Date",
+   "label": "Paid up to",
+   "read_only": 1,
+   "no_copy": 1,
+   "allow_on_submit": 1,
+   "description": "The end of the last fully paid instalment period."
+  },
+  {
+   "fieldname": "next_due_date",
+   "fieldtype": "Date",
+   "label": "Next Due Date",
+   "read_only": 1,
+   "no_copy": 1,
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "instalment_section",
+   "fieldtype": "Section Break",
+   "label": "Instalments"
+  },
+  {
+   "fieldname": "instalments",
+   "fieldtype": "Table",
+   "label": "Instalments",
+   "options": "Insure Instalment",
+   "read_only": 1,
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "claims_tab",
+   "fieldtype": "Tab Break",
+   "label": "Claims and Changes"
+  },
+  {
+   "fieldname": "claims_count",
+   "fieldtype": "Int",
+   "label": "Claims",
+   "read_only": 1,
+   "no_copy": 1,
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "claims_paid",
+   "fieldtype": "Currency",
+   "label": "Claims Paid",
+   "read_only": 1,
+   "no_copy": 1,
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "loss_ratio",
+   "fieldtype": "Percent",
+   "label": "Loss Ratio %",
+   "read_only": 1,
+   "no_copy": 1,
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "cb_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "lapsed_on",
+   "fieldtype": "Date",
+   "label": "Lapsed On",
+   "read_only": 1,
+   "no_copy": 1,
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "cancelled_on",
+   "fieldtype": "Date",
+   "label": "Cancelled On",
+   "read_only": 1,
+   "no_copy": 1,
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "cancellation_reason",
+   "fieldtype": "Small Text",
+   "label": "Cancellation Reason",
+   "read_only": 1,
+   "no_copy": 1,
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "refund_amount",
+   "fieldtype": "Currency",
+   "label": "Refund Amount",
+   "read_only": 1,
+   "no_copy": 1,
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "Insure Policy",
+   "read_only": 1,
+   "no_copy": 1,
+   "print_hide": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-12-09 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Insure Policies",
+ "name": "Insure Policy",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Insure Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Insure Underwriter",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Insure Billing Officer",
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Insure Claims Adjuster",
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Insure Agent",
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1
+  }
+ ],
+ "search_fields": "policyholder,holder_name,product,status",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "holder_name",
+ "track_changes": 1
+}
