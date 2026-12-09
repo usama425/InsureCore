@@ -1,0 +1,467 @@
+{
+ "charts": [
+  {
+   "chart_name": "Insure Premium Written",
+   "label": "Insure Premium Written"
+  },
+  {
+   "chart_name": "Insure Claims Incurred",
+   "label": "Insure Claims Incurred"
+  },
+  {
+   "chart_name": "Insure Claims by Status",
+   "label": "Insure Claims by Status"
+  },
+  {
+   "chart_name": "Insure Policies by Product",
+   "label": "Insure Policies by Product"
+  }
+ ],
+ "content": "[{\"id\": \"icw0000000\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Today</b></span>\", \"col\": 12}}, {\"id\": \"icw0000001\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Insure Policies in Force\", \"col\": 3}}, {\"id\": \"icw0000002\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Insure Policies in Grace\", \"col\": 3}}, {\"id\": \"icw0000003\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Insure Premium Written This Month\", \"col\": 3}}, {\"id\": \"icw0000004\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Insure Premium Overdue\", \"col\": 3}}, {\"id\": \"icw0000005\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Insure Open Claims\", \"col\": 3}}, {\"id\": \"icw0000006\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Insure Claims Reserve\", \"col\": 3}}, {\"id\": \"icw0000007\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Insure Referrals Waiting\", \"col\": 3}}, {\"id\": \"icw0000008\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"icw0000009\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Cockpit\", \"col\": 2}}, {\"id\": \"icw0000010\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Claims Board\", \"col\": 2}}, {\"id\": \"icw0000011\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Premium Calculator\", \"col\": 2}}, {\"id\": \"icw0000012\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"New Quote\", \"col\": 2}}, {\"id\": \"icw0000013\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Policies\", \"col\": 2}}, {\"id\": \"icw0000014\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Claims\", \"col\": 2}}, {\"id\": \"icw0000015\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"icw0000016\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Insure Premium Written\", \"col\": 6}}, {\"id\": \"icw0000017\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Insure Claims Incurred\", \"col\": 6}}, {\"id\": \"icw0000018\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Insure Claims by Status\", \"col\": 6}}, {\"id\": \"icw0000019\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Insure Policies by Product\", \"col\": 6}}, {\"id\": \"icw0000020\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"icw0000021\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Records and Reports</b></span>\", \"col\": 12}}, {\"id\": \"icw0000022\", \"type\": \"card\", \"data\": {\"card_name\": \"Underwriting\", \"col\": 4}}, {\"id\": \"icw0000023\", \"type\": \"card\", \"data\": {\"card_name\": \"Policies\", \"col\": 4}}, {\"id\": \"icw0000024\", \"type\": \"card\", \"data\": {\"card_name\": \"Billing\", \"col\": 4}}, {\"id\": \"icw0000025\", \"type\": \"card\", \"data\": {\"card_name\": \"Claims\", \"col\": 4}}, {\"id\": \"icw0000026\", \"type\": \"card\", \"data\": {\"card_name\": \"Agents\", \"col\": 4}}, {\"id\": \"icw0000027\", \"type\": \"card\", \"data\": {\"card_name\": \"Analysis\", \"col\": 4}}, {\"id\": \"icw0000028\", \"type\": \"card\", \"data\": {\"card_name\": \"Setup\", \"col\": 4}}]",
+ "creation": "2026-12-09 10:00:00.000000",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "assets",
+ "idx": 0,
+ "indicator_color": "",
+ "is_hidden": 0,
+ "label": "InsureCore",
+ "links": [
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Underwriting",
+   "link_count": 3,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Quote",
+   "link_count": 0,
+   "link_to": "Insure Quote",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Referral",
+   "link_count": 0,
+   "link_to": "Insure Referral",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Policyholder",
+   "link_count": 0,
+   "link_to": "Insure Policyholder",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Policies",
+   "link_count": 4,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Policy",
+   "link_count": 0,
+   "link_to": "Insure Policy",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Endorsement",
+   "link_count": 0,
+   "link_to": "Insure Endorsement",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Renewals Due",
+   "link_count": 0,
+   "link_to": "Insure Renewals Due",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Earned Premium",
+   "link_count": 0,
+   "link_to": "Insure Earned Premium",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Billing",
+   "link_count": 4,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Premium Invoice",
+   "link_count": 0,
+   "link_to": "Insure Premium Invoice",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Premium Receipt",
+   "link_count": 0,
+   "link_to": "Insure Premium Receipt",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Premium Register",
+   "link_count": 0,
+   "link_to": "Insure Premium Register",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Premium Ageing",
+   "link_count": 0,
+   "link_to": "Insure Premium Ageing",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Claims",
+   "link_count": 5,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Claim",
+   "link_count": 0,
+   "link_to": "Insure Claim",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Claim Payment",
+   "link_count": 0,
+   "link_to": "Insure Claim Payment",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Claim Recovery",
+   "link_count": 0,
+   "link_to": "Insure Claim Recovery",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Claim Reserve",
+   "link_count": 0,
+   "link_to": "Insure Claim Reserve",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Claims Register",
+   "link_count": 0,
+   "link_to": "Insure Claims Register",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Agents",
+   "link_count": 4,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Agent",
+   "link_count": 0,
+   "link_to": "Insure Agent",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Commission",
+   "link_count": 0,
+   "link_to": "Insure Commission",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Commission Statement",
+   "link_count": 0,
+   "link_to": "Insure Commission Statement",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Agent Production",
+   "link_count": 0,
+   "link_to": "Insure Agent Production",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Analysis",
+   "link_count": 2,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Loss Ratio",
+   "link_count": 0,
+   "link_to": "Insure Loss Ratio",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Loss Triangle",
+   "link_count": 0,
+   "link_to": "Insure Loss Triangle",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Setup",
+   "link_count": 4,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Product",
+   "link_count": 0,
+   "link_to": "Insure Product",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Line",
+   "link_count": 0,
+   "link_to": "Insure Line",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Instalment Plan",
+   "link_count": 0,
+   "link_to": "Insure Instalment Plan",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "InsureCore Settings",
+   "link_count": 0,
+   "link_to": "InsureCore Settings",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  }
+ ],
+ "modified": "2026-12-09 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Insure Policies",
+ "name": "InsureCore",
+ "number_cards": [
+  {
+   "label": "Insure Policies in Force",
+   "number_card_name": "Insure Policies in Force"
+  },
+  {
+   "label": "Insure Policies in Grace",
+   "number_card_name": "Insure Policies in Grace"
+  },
+  {
+   "label": "Insure Premium Written This Month",
+   "number_card_name": "Insure Premium Written This Month"
+  },
+  {
+   "label": "Insure Premium Overdue",
+   "number_card_name": "Insure Premium Overdue"
+  },
+  {
+   "label": "Insure Open Claims",
+   "number_card_name": "Insure Open Claims"
+  },
+  {
+   "label": "Insure Claims Reserve",
+   "number_card_name": "Insure Claims Reserve"
+  },
+  {
+   "label": "Insure Referrals Waiting",
+   "number_card_name": "Insure Referrals Waiting"
+  }
+ ],
+ "owner": "Administrator",
+ "parent_page": "",
+ "public": 1,
+ "quick_lists": [],
+ "roles": [
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "Insure Manager"
+  },
+  {
+   "role": "Insure Underwriter"
+  },
+  {
+   "role": "Insure Claims Adjuster"
+  },
+  {
+   "role": "Insure Billing Officer"
+  },
+  {
+   "role": "Insure Agent"
+  }
+ ],
+ "sequence_id": 21.0,
+ "shortcuts": [
+  {
+   "color": "Blue",
+   "doc_view": "",
+   "label": "Cockpit",
+   "link_to": "insurance-cockpit",
+   "stats_filter": "",
+   "type": "Page"
+  },
+  {
+   "color": "Orange",
+   "doc_view": "",
+   "label": "Claims Board",
+   "link_to": "insure-claims-board",
+   "stats_filter": "",
+   "type": "Page"
+  },
+  {
+   "color": "Green",
+   "doc_view": "",
+   "label": "Premium Calculator",
+   "link_to": "insure-premium-calculator",
+   "stats_filter": "",
+   "type": "Page"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "",
+   "label": "New Quote",
+   "link_to": "Insure Quote",
+   "stats_filter": "",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "",
+   "label": "Policies",
+   "link_to": "Insure Policy",
+   "stats_filter": "",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "",
+   "label": "Claims",
+   "link_to": "Insure Claim",
+   "stats_filter": "",
+   "type": "DocType"
+  }
+ ],
+ "title": "InsureCore"
+}
