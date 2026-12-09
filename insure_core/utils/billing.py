@@ -220,7 +220,10 @@ def offset_refund(refund) -> str | None:
 def mark_refunded(invoice, refunded_on, reference) -> None:
 	if invoice.docstatus != 1 or flt(invoice.outstanding_amount) >= 0:
 		frappe.throw(_("There is no refund left to pay on {0}.").format(invoice.name))
+	from insure_core.utils import accounting
+
 	invoice.db_set({"refunded_on": refunded_on or nowdate(), "refund_reference": reference})
+	accounting.post_refund(invoice)
 	set_invoice_status(invoice)
 	refresh_policyholder(invoice.policyholder)
 

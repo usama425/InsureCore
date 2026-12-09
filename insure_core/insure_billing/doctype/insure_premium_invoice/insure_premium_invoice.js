@@ -25,5 +25,8 @@ frappe.ui.form.on("Insure Premium Invoice", {
 			);
 		}
 		frm.add_custom_button(__("Policy"), () => frappe.set_route("Form", "Insure Policy", d.policy));
+		["journal_entry", "refund_journal_entry"].forEach((field) => {
+			if (d[field]) frm.add_custom_button(__("Journal Entry"), () => frappe.set_route("Form", "Journal Entry", d[field]), __("Accounts"));
+		});
 	},
 });

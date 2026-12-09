@@ -28,13 +28,33 @@ def after_install():
 	create_roles()
 	create_masters()
 	setup_settings()
+	sync_custom_fields()
 	frappe.db.commit()
 	print(_("InsureCore installed. Open the InsureCore workspace to get started."))
+
+
+def after_migrate():
+	# ERPNext may be installed after InsureCore, so (re)apply the accounting fields on every migrate.
+	sync_custom_fields()
 
 
 def before_tests():
 	frappe.clear_cache()
 	after_install()
+
+
+def before_uninstall():
+	from insure_core.utils.accounting import get_custom_fields
+
+	for doctype, fields in get_custom_fields().items():
+		for field in fields:
+			frappe.db.delete("Custom Field", {"dt": doctype, "fieldname": field["fieldname"]})
+
+
+def sync_custom_fields():
+	from insure_core.utils.accounting import sync_custom_fields as sync
+
+	sync()
 
 
 def create_roles():
