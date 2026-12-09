@@ -10,7 +10,7 @@ add_to_apps_screen = [
 		"name": "insure_core",
 		"logo": "/assets/insure_core/images/insurecore-logo.svg",
 		"title": "InsureCore",
-		"route": "/desk/insurecore",
+		"route": "/app/insurecore",
 		"has_permission": "insure_core.utils.roles.has_app_permission",
 	}
 ]

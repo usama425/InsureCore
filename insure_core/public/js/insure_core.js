@@ -1,7 +1,7 @@
 frappe.provide("insure_core");
 
-// where the desk lives: /desk from Frappe v16, /app before
-insure_core.desk = "/desk";
+// where the desk lives: /app before Frappe v16
+insure_core.desk = "/app";
 
 insure_core.COLORS = {
 	Draft: "gray",
