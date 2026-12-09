@@ -188,7 +188,7 @@ On install, InsureCore adds:
 
 ## The insurance math
 
-Everything below lives in `insure_core/utils/calculations.py`. It has no database access and is covered by 38 unit tests.
+Everything below lives in `insure_core/utils/calculations.py`. It has no database access and is covered by 39 unit tests.
 
 | Topic | Rule |
 |---|---|
