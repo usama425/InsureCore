@@ -121,10 +121,10 @@ def claim_received(claim) -> None:
 def claim_status_changed(claim, before: str) -> None:
 	from insure_core.utils import emails
 
+	# no doctype: the event goes to every desk user, so open Claims Boards refresh
 	frappe.publish_realtime(
 		"insure_claim_update",
 		{"name": claim.name, "status": claim.status, "before": before},
-		doctype="Insure Claim",
 		after_commit=True,
 	)
 	if claim.status == "Pending Approval":
