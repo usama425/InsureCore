@@ -1,0 +1,63 @@
+{
+ "app": "insure_core",
+ "creation": "2026-12-09 10:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Dock",
+ "idx": 0,
+ "modified": "2026-12-09 10:00:00.000000",
+ "modified_by": "Administrator",
+ "name": "insure_core",
+ "owner": "Administrator",
+ "standard": 1,
+ "user": "",
+ "items": [
+  {
+   "added": 0,
+   "hidden": 0,
+   "link_type": "Sidebar",
+   "icon": "house",
+   "link_to": "Insure Policies",
+   "title": "Home"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "link_type": "Sidebar",
+   "icon": "file-text",
+   "link_to": "Insure Underwriting",
+   "title": "Underwriting"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "link_type": "Sidebar",
+   "icon": "receipt",
+   "link_to": "Insure Billing",
+   "title": "Billing"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "link_type": "Sidebar",
+   "icon": "life-buoy",
+   "link_to": "Insure Claims",
+   "title": "Claims"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "link_type": "Sidebar",
+   "icon": "users",
+   "link_to": "Insure Parties",
+   "title": "Parties"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "link_type": "Sidebar",
+   "icon": "settings",
+   "link_to": "Insure Setup",
+   "title": "Setup"
+  }
+ ]
+}
