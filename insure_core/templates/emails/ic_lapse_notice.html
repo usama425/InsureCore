@@ -1,0 +1,11 @@
+<div style="font-family: -apple-system, 'Segoe UI', Arial, sans-serif; color: #1f2937; font-size: 14px; line-height: 1.55;">
+	<p>{{ _("Hello {0},").format(policy.holder_name|e) }}</p>
+	{% if policy.status == "In Grace" %}
+	<p>{{ _("The premium of policy {0} due on {1} is not paid yet.").format(policy.name, frappe.utils.formatdate(policy.next_due_date)) }}</p>
+	<p style="padding: 10px 12px; background: #fff9db; border-radius: 6px; color: #8a6d00;">{{ _("Your cover continues until {0}. If the premium is still unpaid then, the policy lapses and losses after that are not covered.").format(grace_end) }}</p>
+	{% else %}
+	<p style="padding: 10px 12px; background: #fff5f5; border-radius: 6px; color: #c92a2a;">{{ _("Policy {0} has lapsed because the premium was not paid. Losses from now on are not covered.").format(policy.name) }}</p>
+	<p>{{ _("You can reinstate the policy by paying what is overdue: {0}.").format(frappe.utils.fmt_money(policy.outstanding_amount, currency=settings.currency)) }}</p>
+	{% endif %}
+	<p style="margin: 18px 0;"><a href="{{ link }}" style="background: #1c3d7a; color: #fff; padding: 9px 18px; border-radius: 6px; text-decoration: none; font-weight: 600;">{{ _("View your policy") }}</a></p>
+</div>

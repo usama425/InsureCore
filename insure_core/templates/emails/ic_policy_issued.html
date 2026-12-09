@@ -1,0 +1,7 @@
+<div style="font-family: -apple-system, 'Segoe UI', Arial, sans-serif; color: #1f2937; font-size: 14px; line-height: 1.55;">
+	<p>{{ _("Hello {0},").format(policy.holder_name|e) }}</p>
+	<p>{{ _("Welcome to {0}. Your {1} policy {2} is issued: you are covered from {3} to {4}.").format(insurer|e, policy.product|e, "<b>" ~ policy.name ~ "</b>", start, end) }}</p>
+	<p>{{ _("The policy schedule is attached. Please check the details and tell us at once if anything is wrong.") }}</p>
+	{% if policy.instalments|length > 1 %}<p>{{ _("Your premium is paid in {0} instalments; we send an invoice before each one is due.").format(policy.instalments|length) }}</p>{% endif %}
+	<p style="margin: 18px 0;"><a href="{{ link }}" style="background: #1c3d7a; color: #fff; padding: 9px 18px; border-radius: 6px; text-decoration: none; font-weight: 600;">{{ _("Open your policy") }}</a></p>
+</div>
