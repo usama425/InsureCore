@@ -1,0 +1,36 @@
+{
+ "content": null,
+ "creation": "2026-12-09 10:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Page",
+ "icon": "dashboard",
+ "idx": 0,
+ "modified": "2026-12-09 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Insure Policies",
+ "name": "insurance-cockpit",
+ "owner": "Administrator",
+ "page_name": "insurance-cockpit",
+ "roles": [
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "Insure Manager"
+  },
+  {
+   "role": "Insure Underwriter"
+  },
+  {
+   "role": "Insure Claims Adjuster"
+  },
+  {
+   "role": "Insure Billing Officer"
+  }
+ ],
+ "script": null,
+ "standard": "Yes",
+ "style": null,
+ "system_page": 0,
+ "title": "Insurance Cockpit"
+}

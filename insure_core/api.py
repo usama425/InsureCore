@@ -3,7 +3,8 @@
 import frappe
 from frappe import _
 
-from insure_core.utils import billing, claims, parties, policies, renewals, underwriting
+from insure_core.utils import billing, claims, parties, policies, renewals, reports, underwriting
+from insure_core.utils.roles import AGENT, STAFF, require
 
 
 def _doc(doctype: str, name: str, ptype: str = "write"):
@@ -88,3 +89,136 @@ def claim_action(
 	claim: str, action: str, reason: str | None = None, amount: float | None = None, notes: str | None = None
 ) -> str:
 	return claims.act(_doc("Insure Claim", claim), action, reason, amount, notes)
+
+
+# ---------------------------------------------------------------- pages
+@frappe.whitelist()
+def quick_quote(
+	product: str,
+	sum_insured: float,
+	start_date: str | None = None,
+	insured_age=None,
+	risk_year=None,
+	zone: str | None = None,
+	prior_claims=0,
+	claim_free_years=0,
+	instalment_plan: str | None = None,
+	coverages=None,
+) -> dict:
+	require(*STAFF, AGENT)
+	if isinstance(coverages, str):
+		coverages = frappe.parse_json(coverages)
+	return underwriting.quick_price(
+		product,
+		sum_insured,
+		start_date,
+		insured_age,
+		risk_year,
+		zone,
+		prior_claims,
+		claim_free_years,
+		instalment_plan,
+		coverages,
+	)
+
+
+@frappe.whitelist()
+def cockpit() -> dict:
+	require(*STAFF)
+	from frappe.utils import add_days, add_months, get_first_day, nowdate
+
+	today = nowdate()
+	months = []
+	for i in range(11, -1, -1):
+		start = get_first_day(add_months(today, -i))
+		end = add_days(add_months(start, 1), -1)
+		written = frappe.db.sql(
+			"""select coalesce(sum(net_premium), 0) from `tabInsure Premium Invoice`
+			where docstatus = 1 and posting_date between %s and %s""",
+			(start, end),
+		)[0][0]
+		incurred = frappe.db.sql(
+			"""select coalesce(sum(incurred_amount), 0) from `tabInsure Claim`
+			where status != 'Withdrawn' and loss_date between %s and %s""",
+			(start, end),
+		)[0][0]
+		months.append({"label": start.strftime("%b %y"), "written": written, "incurred": incurred})
+	by_line = frappe.db.sql(
+		"""select line, count(*) as policies, coalesce(sum(net_premium), 0) as premium from `tabInsure Policy`
+		where docstatus = 1 and status in ('Active', 'In Grace') group by line order by premium desc""",
+		as_dict=True,
+	)
+	return {
+		"kpis": reports.kpis(),
+		"months": months,
+		"by_line": by_line,
+		"referrals": frappe.get_all(
+			"Insure Referral",
+			filters={"status": "Open"},
+			fields=["name", "quote", "holder_name", "product", "sum_insured", "creation"],
+			order_by="creation asc",
+			limit=8,
+		),
+		"review": frappe.get_all(
+			"Insure Claim",
+			filters={
+				"needs_review": 1,
+				"reviewed": 0,
+				"status": ("not in", ("Rejected", "Withdrawn", "Closed")),
+			},
+			fields=["name", "holder_name", "claimed_amount", "fraud_score", "status"],
+			order_by="fraud_score desc",
+			limit=8,
+		),
+		"overdue": frappe.get_all(
+			"Insure Premium Invoice",
+			filters={"docstatus": 1, "outstanding_amount": (">", 0), "due_date": ("<", today)},
+			fields=["name", "policy", "holder_name", "due_date", "outstanding_amount"],
+			order_by="due_date asc",
+			limit=8,
+		),
+		"renewals": frappe.get_all(
+			"Insure Policy",
+			filters={
+				"docstatus": 1,
+				"status": ("in", ("Active", "In Grace")),
+				"end_date": ("between", (today, add_days(today, 30))),
+				"renewed_by": ("is", "not set"),
+			},
+			fields=["name", "holder_name", "product", "end_date", "net_premium"],
+			order_by="end_date asc",
+			limit=8,
+		),
+	}
+
+
+@frappe.whitelist()
+def claims_board(only_mine: int = 0) -> list[dict]:
+	filters = {
+		"status": ("in", ("Reported", "Under Assessment", "Pending Approval", "Approved", "Partly Paid"))
+	}
+	if int(only_mine or 0):
+		filters["adjuster"] = frappe.session.user
+	return frappe.get_list(
+		"Insure Claim",
+		filters=filters,
+		fields=[
+			"name",
+			"status",
+			"holder_name",
+			"policy",
+			"coverage_name",
+			"loss_date",
+			"claimed_amount",
+			"approved_amount",
+			"paid_amount",
+			"reserve_amount",
+			"fraud_score",
+			"needs_review",
+			"reviewed",
+			"decision_due",
+			"adjuster",
+		],
+		order_by="reported_on asc",
+		limit_page_length=500,
+	)
