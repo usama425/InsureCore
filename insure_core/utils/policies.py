@@ -130,9 +130,13 @@ def before_submit(doc) -> None:
 
 
 def on_submit(doc) -> None:
+	from insure_core.utils import billing
+
 	frappe.db.set_value("Insure Quote", doc.quote, {"status": "Converted", "policy": doc.name})
 	if doc.renewal_of:
 		frappe.db.set_value("Insure Policy", doc.renewal_of, "renewed_by", doc.name)
+	billing.invoice_due_instalments(doc)
+	billing.refresh_policyholder(doc.policyholder)
 
 
 def before_cancel(doc) -> None:
