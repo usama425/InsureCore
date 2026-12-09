@@ -342,6 +342,26 @@ def on_submit(doc) -> None:
 	if values:
 		frappe.db.set_value("Insure Policy", policy.name, values)
 	policy.add_comment("Info", _("Endorsement {0}: {1}").format(doc.name, _(kind)))
+	invoice_adjustment(doc, frappe.get_doc("Insure Policy", policy.name))
+
+
+def invoice_adjustment(doc, policy) -> str | None:
+	"""Bill a premium increase, or make a refund invoice for a decrease."""
+	from insure_core.utils import billing
+
+	net = flt(doc.net_adjustment)
+	if abs(flt(doc.premium_adjustment)) < calc.EPS:
+		return None
+	due = max(getdate(doc.effective_date), getdate(doc.posting_date))
+	return billing.make_invoice(
+		policy,
+		"Endorsement" if flt(doc.premium_adjustment) > 0 else "Refund",
+		due,
+		net,
+		0,
+		calc.money(flt(doc.premium_adjustment) - net),
+		endorsement=doc.name,
+	)
 
 
 def _codes_after(doc, policy) -> set:
@@ -361,6 +381,24 @@ def before_cancel(doc) -> None:
 		frappe.throw(_("Cancel the later endorsement {0} first.").format(later))
 	if not doc.snapshot:
 		frappe.throw(_("This endorsement has no snapshot to restore."))
+	if doc.premium_invoice:
+		_cancel_invoice(doc.premium_invoice)
+
+
+def _cancel_invoice(name: str) -> None:
+	"""Cancel the endorsement's invoice, with the credit note that set a refund off."""
+	for receipt in frappe.get_all(
+		"Insure Premium Receipt",
+		filters={"docstatus": 1, "mode_of_payment": "Credit Note", "reference_no": name},
+		pluck="name",
+	):
+		doc = frappe.get_doc("Insure Premium Receipt", receipt)
+		doc.flags.ignore_permissions = True
+		doc.cancel()
+	invoice = frappe.get_doc("Insure Premium Invoice", name)
+	if invoice.docstatus == 1:
+		invoice.flags.ignore_permissions = True
+		invoice.cancel()
 
 
 def on_cancel(doc) -> None:
@@ -391,3 +429,6 @@ def on_cancel(doc) -> None:
 			)
 	frappe.db.set_value("Insure Policy", policy.name, values)
 	doc.db_set("snapshot", None)
+	from insure_core.utils import policies
+
+	policies.refresh(policy.name)
