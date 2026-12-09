@@ -293,3 +293,57 @@ def expire_quotes() -> int:
 	for name in names:
 		frappe.db.set_value("Insure Quote", name, "status", "Expired")
 	return len(names)
+
+
+def quick_price(
+	product: str,
+	sum_insured,
+	start_date=None,
+	insured_age=None,
+	risk_year=None,
+	zone=None,
+	prior_claims=0,
+	claim_free_years=0,
+	instalment_plan=None,
+	coverages=None,
+) -> dict:
+	"""Price without a policyholder or a saved quote: the premium calculator and the website quote."""
+	doc = product_doc(product)
+	if not doc.is_active:
+		frappe.throw(_("Product {0} is not sold any more.").format(product))
+	start = getdate(start_date or nowdate())
+	chosen = set(coverages or ())
+	rows = []
+	for cov in doc.coverages:
+		selected = 1 if cov.is_mandatory or not chosen or cov.coverage_code in chosen else 0
+		rows.append(
+			{**cov.as_dict(), "selected": selected, "limit": calc.coverage_limit(cov.as_dict(), sum_insured)}
+		)
+	loading, *_rest = instalment_terms(instalment_plan if doc.allow_installments else None)
+	values = {
+		"Insured Age": cint(insured_age) if insured_age not in (None, "") else None,
+		"Risk Age": max(start.year - cint(risk_year), 0) if cint(risk_year) else None,
+		"Sum Insured": flt(sum_insured),
+		"Prior Claims": cint(prior_claims),
+		"Zone": zone,
+	}
+	result = calc.rate_quote(
+		rows,
+		sum_insured,
+		[f.as_dict() for f in doc.rating_factors],
+		values,
+		ncd_pct=calc.ncd_percent(doc.ncd_scale, claim_free_years),
+		instalment_loading_pct=loading,
+		min_premium=doc.min_premium,
+		policy_fee=setting_float("policy_fee"),
+		tax_pct=setting_float("premium_tax_percent"),
+		term_months=doc.term_months,
+	)
+	result["referrals"] = calc.referral_reasons(
+		sum_insured, doc.auto_accept_limit, doc.max_sum_insured, result["referrals"]
+	)
+	result["end_date"] = calc.term_end(start, doc.term_months)
+	names = {c.coverage_code: c.coverage_name for c in doc.coverages}
+	for row in result["coverages"]:
+		row["coverage_name"] = names.get(row["coverage_code"])
+	return result
