@@ -14,6 +14,7 @@ from frappe.utils import add_days, cint, date_diff, flt, getdate, nowdate
 from frappe.utils.password import get_encryption_key
 
 from insure_core.utils import calculations as calc
+from insure_core.utils import notify
 from insure_core.utils.parties import check_agent, check_insurable
 from insure_core.utils.settings import setting_int
 from insure_core.utils.underwriting import instalment_terms
@@ -137,6 +138,7 @@ def on_submit(doc) -> None:
 		frappe.db.set_value("Insure Policy", doc.renewal_of, "renewed_by", doc.name)
 	billing.invoice_due_instalments(doc)
 	billing.refresh_policyholder(doc.policyholder)
+	notify.policy_issued(doc)
 
 
 def before_cancel(doc) -> None:
@@ -203,10 +205,13 @@ def refresh(policy, today=None) -> str:
 		values["lapsed_on"] = getdate(today or nowdate())
 	elif status in IN_FORCE and doc.lapsed_on:
 		values["lapsed_on"] = None
-	if status != doc.status:
-		doc.add_comment("Info", _("Status: {0} → {1}").format(_(doc.status), _(status)))
+	before = doc.status
+	if status != before:
+		doc.add_comment("Info", _("Status: {0} → {1}").format(_(before), _(status)))
 	frappe.db.set_value("Insure Policy", doc.name, values, update_modified=False)
 	doc.update(values)
+	if status != before:
+		notify.policy_status_changed(doc, before)
 	return status
 
 
