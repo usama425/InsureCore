@@ -33,10 +33,11 @@ def _send(recipients, subject: str, template: str, args: dict, reference=None, a
 			attachments=attachments,
 			delayed=True,
 		)
-		return True
 	except Exception:
 		frappe.log_error(title=f"InsureCore: could not send {template}")
 		return False
+	else:
+		return True
 
 
 def holder_email(policyholder: str) -> list[str]:
