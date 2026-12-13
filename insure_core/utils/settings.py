@@ -36,7 +36,9 @@ def desk_url(path: str = "", full: bool = False) -> str:
 
 
 def settings_link() -> str:
-	return '<a href="{0}">{1}</a>'.format(desk_url("insurecore-settings"), _("InsureCore Settings"))
+	url = desk_url("insurecore-settings")
+	label = _("InsureCore Settings")
+	return f'<a href="{url}">{label}</a>'
 
 
 def erpnext_installed() -> bool:
