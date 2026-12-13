@@ -1,5 +1,7 @@
 """Who hears about what: desk notifications, live updates for InsureCore's pages, and the emails."""
 
+import contextlib
+
 import frappe
 from frappe import _
 
@@ -8,10 +10,8 @@ from insure_core.utils.roles import ADJUSTER, MANAGER
 
 def publish(kind: str, **data) -> None:
 	"""Tell open InsureCore pages that something changed; they reload what they show."""
-	try:
+	with contextlib.suppress(Exception):
 		frappe.publish_realtime("insure_update", {"kind": kind, **data}, after_commit=True)
-	except Exception:
-		pass
 
 
 def users_with_roles(roles=(MANAGER,)) -> list[str]:
