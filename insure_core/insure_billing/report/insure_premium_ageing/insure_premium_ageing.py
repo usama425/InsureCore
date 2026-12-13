@@ -34,7 +34,7 @@ def execute(filters=None):
 				"party": key,
 				"holder_name": inv.holder_name,
 				"policy_status": inv.policy_status if f.group_by == "Policy" else "",
-				**{b: 0.0 for b in BUCKETS},
+				**dict.fromkeys(BUCKETS, 0.0),
 				"total": 0.0,
 				"oldest_days": 0,
 			},
