@@ -228,8 +228,8 @@ def _journal_entry(
 			"user_remark": remark,
 		}
 	)
-	for account, debit, credit, party_type, party in rows:
-		debit, credit = flt(debit), flt(credit)
+	for account, raw_debit, raw_credit, party_type, party in rows:
+		debit, credit = flt(raw_debit), flt(raw_credit)
 		if debit < 0 or credit < 0:  # a negative debit is a credit
 			debit, credit = max(debit, 0) + max(-credit, 0), max(credit, 0) + max(-debit, 0)
 		line = {

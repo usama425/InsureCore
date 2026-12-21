@@ -219,13 +219,13 @@ def refresh(policy, today=None) -> str:
 def refresh_all(today=None) -> dict:
 	counts = {}
 	day = getdate(today or nowdate())
-	for name, status, end_date in frappe.get_all(
+	for name, stored_status, end_date in frappe.get_all(
 		"Insure Policy",
 		filters={"docstatus": 1, "status": ("not in", ("Cancelled", "Expired", "Renewed"))},
 		fields=["name", "status", "end_date"],
 		as_list=True,
 	):
-		if status == "Lapsed" and getdate(end_date) < day:
+		if stored_status == "Lapsed" and getdate(end_date) < day:
 			continue  # lapsed for good
 		status = refresh(name, today)
 		counts[status] = counts.get(status, 0) + 1
